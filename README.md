@@ -2,6 +2,7 @@
 
 A Claude Code marketplace hosting the **`pc-commands`** plugin: slash commands that let Claude team up with **Codex** (OpenAI). Claude plans, orchestrates, and verifies; Codex does the heavy code work (on your OpenAI quota).
 
+- **`/qcvfx <brief>`** — build or review Unity particle VFX and custom textures using the packaged artist skills and the full Claude–Codex workflow. Example: `/qcvfx Tạo vòng sáng combo 5 ô, lưu thành prefab.`
 - **`/pc <task>`** — full flow: plan → Codex cross-reviews the plan → approve → Codex executes → Claude verifies + fills in whatever Codex can't do. For larger / riskier tasks.
 - **`/pcq <task>`** — quick flow: short plan → fast approval → hand to Codex (no cross-review) → minimal verify. For light tasks.
 - **`/pcdesgin [UI request or demo]`** — use the demo from `/desgin` (or an explicit reference): Codex implements → Claude visually reviews → Codex fixes until the UI matches. No default ten-retry cap; real access/tool/quota blockers pause with saved progress.
@@ -14,7 +15,7 @@ The marketplace also lists **`task-grid`**: `/grid 2x3` opens parallel tasks in 
 .claude-plugin/marketplace.json              ← marketplace manifest
 plugins/pc-commands/
 ├── .claude-plugin/plugin.json               ← plugin manifest
-├── commands/{pc.md, pcq.md, pcdesgin.md, pcset.md, qcset.md, pcstatus.md}       ← the slash commands
+├── commands/{pc.md, pcq.md, pcdesgin.md, pcset.md, qcset.md, qcvfx.md, pcstatus.md}       ← the slash commands
 └── references/{handoff-contract.md, live-progress.md, codex-settings.md} ← shared handoff and progress rules
 ```
 
@@ -44,7 +45,7 @@ In Claude Code:
 /plugin install pc-commands@pc-tools
 /reload-plugins
 ```
-Type `/pc`, `/pcq`, or `/pcdesgin` to confirm they loaded.
+Type `/pc`, `/pcq`, `/qcvfx`, or `/pcdesgin` to confirm they loaded.
 
 ## Step 3 — Dependencies (REQUIRED — not pulled in automatically)
 
@@ -148,7 +149,7 @@ Version 0.4.5 keeps one initial scope approval for `/pc` and `/pcq`; in-scope fi
 Each review produces one consolidated issue list, separating `must_fix` from optional `suggestion`. Suggestions do not create fix rounds. After fixes, review covers the reported issues and affected regressions; all required criteria and evidence must pass before acceptance. `/pcdesgin` records `review_mode: compact|staged` and retains its visual acceptance standard in both modes. These workflow changes have only been checked statically, not benchmarked in a live Claude–Codex run.
 
 ## Updating later
-Current version: **0.4.8**.
+Current version: **0.4.10**.
 
 Edit a command → bump `version` in **all three fields** → `git push`. On other machines run `/plugin marketplace update pc-tools` (then `/reload-plugins`) to pull the new version.
 
