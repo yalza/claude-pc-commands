@@ -5,13 +5,13 @@
   },
   "metadata": {
     "description": "Claude and Codex workflows for implementation, UI, Unity animation and recording (/qcanim), and real-time VFX (/qcvfx).",
-    "version": "0.4.12"
+    "version": "0.4.13"
   },
   "plugins": [
     {
       "name": "pc-commands",
       "description": "/pc (plan -> Codex review -> execute -> verify), /pcq (quick: plan -> approve -> Codex -> verify), /pcdesgin (Codex UI -> Claude visual review -> fix until matching demo), /pcset or /qcset (set Codex model + effort), /qcanim (Unity 2D/3D animation and recording), /qcvfx (real-time Unity VFX), /pcstatus (deprecated; use handoff result).",
-      "version": "0.4.12",
+      "version": "0.4.13",
       "author": {
         "name": "yalza"
       },

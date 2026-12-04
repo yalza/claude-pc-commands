@@ -4,8 +4,8 @@ A Claude Code marketplace hosting the **`pc-commands`** plugin: slash commands t
 
 - **`/pc-commands:qcanim <brief>`** creates, edits or records Unity 2D and 3D animation. The workflow checks the rendered motion against your description or reference at specific frames. [Animation workflow](plugins/pc-commands/skills/qcanim/SKILL.md)
 - **`/qcvfx <brief>`** builds and reviews Unity effects for UI, particles, beams, meshes, shaders and GPU VFX. A small change uses `/pcq`; a complex effect or commercial review uses `/pc`. [VFX workflow](plugins/pc-commands/references/vfx/workflow.md)
-- **`/pc <task>`** — full flow: plan → Codex cross-reviews the plan → approve → Codex executes → Claude verifies + fills in whatever Codex can't do. For larger / riskier tasks.
-- **`/pcq <task>`** — quick flow: short plan → fast approval → hand to Codex (no cross-review) → minimal verify. For light tasks.
+- **`/pc <task>`** handles larger or riskier changes. Codex reviews the plan, the user approves the scope, and Claude verifies the delivered work against the agreed criteria.
+- **`/pcq <task>`** takes a small, well-defined change from a short plan straight to approval. Codex implements it and Claude checks the result.
 - **`/pcdesgin [UI request or demo]`** — use the demo from `/desgin` (or an explicit reference): Codex implements → Claude visually reviews → Codex fixes until the UI matches. No default ten-retry cap; real access/tool/quota blockers pause with saved progress.
 - **`/pcset [model] [effort]`** — set the model + reasoning effort that `/pc`, `/pcq`, and `/pcdesgin` hand to Codex. Persists across sessions.
 
@@ -18,7 +18,8 @@ plugins/pc-commands/
 ├── .claude-plugin/plugin.json               ← plugin manifest
 ├── skills/qcanim/                           ← Unity animation, recording and visual review
 ├── commands/{pc.md, pcq.md, pcdesgin.md, pcset.md, qcset.md, qcvfx.md, pcstatus.md}       ← the slash commands
-└── references/{handoff-contract.md, live-progress.md, codex-settings.md} ← shared handoff and progress rules
+├── references/{pc-execution.md, pc-recovery.md, handoff-contract.md, codex-settings.md}    ← execution, recovery and handoff rules
+└── scripts/pc-metrics.cjs                    ← report timing and first-review outcomes
 ```
 
 ---
@@ -134,46 +135,30 @@ The roles explicitly prioritize matching the reference image. Inspect original-r
 
 It shares `/pcset` configuration and saves progress under `~/.claude/pc-handoffs/` with workflow `pcdesgin`. It requires a way to render and inspect the target UI. Missing references, tools, access, or quota are reported as blockers, never as a successful visual match. Unlike `/pc` and `/pcq`, it has no default ten-retry limit and does not automatically fall back to Claude writing the UI.
 
-## Faster Claude → Codex handoffs
+## How `/pc` and `/pcq` verify a change
 
-Commands now pass a compact code map, reusable symbols, exact verification commands, and focused error evidence; related work is bundled into one execution handoff. Codex avoids repeating broad discovery without new evidence. Existing approval and independent verification steps remain.
+Both commands use one scope approval, then run the approved work in the foreground. `/pc` has Codex review the plan read-only before approval. `/pcq` goes directly from a short plan to approval. Both use the saved model/effort snapshot.
 
-For retries and follow-ups, use `--resume` only after checking that the installed wrapper supports it and its last session belongs to this task and workspace, with no intervening task. The installed wrapper maps it to `--resume-last`; otherwise use `--fresh` with a self-contained handoff. Record timings to measure results; these prompt changes have not been benchmarked.
+1. Choose the acceptance case that would cost the most to get wrong. Define the real entry point, input, expected result and evidence. For a small task the existing acceptance check can serve as the first case.
+2. Inside the **first approved execution**, the executor exercises that case as soon as the change can run and keeps the first inspectable result. It fixes problems and completes the remaining scope and required checks in the same handoff.
+3. After the executor stops, Claude reviews the diff, behavior and evidence for the current version. A missing recording or stale test log calls for a focused verification on that version. A confirmed product defect calls for a consolidated fix. The task is accepted only once all required criteria have current evidence.
 
-Commands keep discovery and handoff prompts compact to reduce Claude context usage.
+The [execution guide](plugins/pc-commands/references/pc-execution.md) and [handoff contract](plugins/pc-commands/references/handoff-contract.md) describe the normal path. Claude reads the [recovery guide](plugins/pc-commands/references/pc-recovery.md) when resuming a task, handling an execution error or dispatching a fix. Only one writer can own the workspace. A timeout with unknown termination blocks another writer. `/pcdesgin` keeps its compact/staged visual review and its own retry policy.
 
-Claude records observed phase durations and handoff/retry counts to identify the bottleneck. User approval time is separate from dispatch-to-result time; queue time and model execution are unknown unless the runtime reports them. Reports must not present dispatch duration as model thinking time. Every write handoff also forwards a compact execution directive to Codex itself: start from the supplied code map, implement and self-check within the authorized scope, and return once criteria are met instead of replanning or adding optional polish. Read-only reviews never receive write instructions. These are prompt-level optimizations, not measured performance gains.
+### Compare two versions of the workflow
 
-For small tasks, `/pcq` already skips the cross-review round. You can choose `/pcset medium` or `/pcset low` when appropriate for the selected model and task; commands never change your model or effort automatically. See OpenAI's [best practices](https://developers.openai.com/codex/learn/best-practices) and [speed guidance](https://developers.openai.com/codex/speed).
+Compare the same command and executor on the same tasks, starting state, model, effort, environment and acceptance criteria. Run each task in a separate copy of the starting workspace. Keep one JSON record per run in the corresponding comparison folder. For a baseline using an older plugin, capture the same milestones during the trial and add them to the **comparison copy** of the record when observed.
 
-The 10-retry limit applies to `/pc` and `/pcq`: initial attempt + at most 10 retries per failed item, including verification failures. Old records retain their used count when the limit rises to 10. A resolved item stops immediately; unavailable permissions/quota or an executor whose termination cannot be confirmed pauses the workflow without burning retries. `/pcdesgin` retains its visual convergence loop.
+```sh
+node plugins/pc-commands/scripts/pc-metrics.cjs ./benchmark/before ./benchmark/after
+```
 
-### Job lifecycle and recovery
+The [read-only report](plugins/pc-commands/scripts/pc-metrics.cjs) summarizes each folder separately. It reports median elapsed seconds from scope approval to first inspectable evidence and to final acceptance, plus the percentage accepted on the first independent review. Each measure includes its sample count. A blocked first review counts as reviewed. Pending reviews and missing measurements have no known outcome for the corresponding measure. Compare sample counts and blockers alongside the medians.
 
-
-
-Repeated errors are classified and tracked: after two attempts without progress on the same error, the next attempt must change the diagnosis or approach. External blockers pause with a clear recovery condition. Monitoring does not consume the 10-retry budget. Results include changed files, checks, remaining work and the next action; timings are recorded only when available.
-
-These are Claude command instructions, not an independently enforced job scheduler. Live Claude → Codex execution and latency have not been benchmarked. No model, effort, approval gate or runtime installation is changed automatically.
-
-### Token-efficient handoffs
-
-Commands send one self-contained handoff to Codex, wait for its returned result, then verify the actual changes. They do not poll Codex status, run heartbeat updates, or use `/pcstatus`; this keeps Claude context and tool calls small.
-
-### Shared understanding and acceptance
-
-All three execution commands load the [handoff contract](plugins/pc-commands/references/handoff-contract.md). It ties results to task, plan version and attempt; maps stable acceptance criteria to evidence; separates requirements from assumptions; and defines how agents resolve disagreements without silently changing scope. Codex's execution status is separate from Claude's review acceptance. Results from older plans and tests before later edits must be reconciled before acceptance.
-
-Small tasks use a compact form without an extra acknowledgement call. Missing formatting alone does not trigger another mutation. This remains a prompt-level contract; it has not been validated in a live two-agent run.
-
-### Focused approval and review
-
-Version 0.4.5 keeps one initial scope approval for `/pc` and `/pcq`; in-scope fixes continue automatically. Codex checks its work before handoff. Claude independently reviews the diff and criteria, reuses verifiable current test evidence where appropriate, and reruns checks when changes, risk or missing evidence require it. Mandatory repository checks and actual UI review remain required.
-
-Each review produces one consolidated issue list, separating `must_fix` from optional `suggestion`. Suggestions do not create fix rounds. After fixes, review covers the reported issues and affected regressions; all required criteria and evidence must pass before acceptance. `/pcdesgin` records `review_mode: compact|staged` and retains its visual acceptance standard in both modes. These workflow changes have only been checked statically, not benchmarked in a live Claude–Codex run.
+New `/pc` and `/pcq` task records carry `pc_metrics` with `approved_at`, `first_evidence_at`, `first_review_status` and `accepted_at`. A missing timestamp is `null`. Time to first evidence comes from the check or artifact itself, and may precede the executor's final response. These are elapsed workflow times. The CLI's prompt-size estimate is a separate measurement.
 
 ## Updating later
-Current version: **0.4.12**.
+Current version: **0.4.13**.
 
 Edit a command → bump `version` in **all three fields** → `git push`. On other machines run `/plugin marketplace update pc-tools` (then `/reload-plugins`) to pull the new version.
 
@@ -256,8 +241,8 @@ grid 2x3
 
 ## Notes
 - **Unity (optional):** the Unity/verify steps use UnityMCP; on non-Unity projects those parts are simply skipped.
-- In both `/pc` and `/pcq`, failed execution gets up to **10 Codex retries after the initial attempt** (11 attempts total per failed work item). Each retry includes the latest error and prior approaches, preserves completed work, and stops on success. Verification failures use the same remaining retry budget. Claude takes over only the work still failing after all 10 retries.
-- Both commands use structured handoffs (scope, workspace, acceptance criteria), per-item results with verification evidence, and a Claude-maintained task record at `~/.claude/pc-handoffs/<task_id>.json`. Retry counts survive session changes and switching from `/pcq` to `/pc`.
+- In both `/pc` and `/pcq`, failed execution gets up to **10 Codex retries after the initial attempt** (11 attempts total per failed work item). Each retry includes the latest error and prior approaches, preserves completed work, and stops on success. A product fix requested by the reviewer uses the same remaining retry budget. Claude takes over only the work still failing after all 10 retries.
+- Both commands use structured handoffs (scope, workspace, acceptance criteria), per-item results with verification evidence, and a Claude-maintained task record at `~/.claude/pc-handoffs/<task_id>.json`. Retry counts survive session changes and switching from `/pcq` to `/pc`. Collecting evidence on the current product uses zero write retries.
 - Only one executor may write at a time. A timeout requires confirming the previous run has stopped before retry or fallback. Codex checks its own Unity connection and project before editing; denied or unavailable tools are reported explicitly. Unresolved work falls back to Claude only after all 10 retries; permissions are never bypassed.
 - `/pcq` still keeps **one quick approval gate** before Codex touches any file.
 - Heavy Unity MCP reads (large `get_hierarchy`, component dumps, long console) should be delegated to a subagent that returns a summary, to avoid bloating Claude's context.

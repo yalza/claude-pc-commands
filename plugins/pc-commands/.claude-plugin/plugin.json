@@ -1,6 +1,6 @@
 {
   "name": "pc-commands",
-  "version": "0.4.12",
+  "version": "0.4.13",
   "description": "Claude plans and verifies Codex tasks with /pc, /pcq and /pcdesgin. Use /qcanim for Unity animation and recording, /qcvfx for real-time VFX and textures, and /pcset (/qcset) for executor settings. Includes /pcstatus.",
   "author": {
     "name": "yalza"

@@ -52,6 +52,7 @@ REQUEST
 task_id / plan_version / attempt_id / workspace / baseline
 goal / in_scope / out_of_scope / constraints / assumptions
 item_id / depends_on / acceptance[criterion_id, expected, check]
+first_check[criterion_id, entry_point, input, expected, evidence] (write đầu của pc, pcq)
 retry_used (pc, pcq) hoặc round + phase (pcdesgin)
 đã đạt / lỗi mới nhất / cách đã thử / quyết định hiện hành
 
@@ -60,6 +61,7 @@ task_id / plan_version / attempt_id / item_id
 understanding / assumptions_or_conflicts
 executor_status / changed_files
 criteria[criterion_id, pass|fail|not_run, evidence]
+first_check_observation[criterion_id, actual, artifact_or_log, first_evidence_at] (pc, pcq khi có kết quả đầu)
 remaining / error_kind / next_action
 ```
 
