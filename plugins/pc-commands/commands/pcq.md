@@ -10,6 +10,9 @@ $ARGUMENTS
 
 Sau khi parse option cấu hình bên dưới, nếu phần mô tả task còn lại trống, hãy hỏi user cần làm gì rồi mới bắt đầu.
 
+Khi task yêu cầu tạo, chỉnh hoặc quay animation 2D/3D trong Unity, dùng `../skills/qcanim/motion.md` khi lập tiêu chí, bàn giao và kiểm tra bản quay.
+Với VFX Unity hoặc texture particle, dùng `../references/vfx/workflow.md` cho kỹ thuật dựng và nghiệm thu trong quy trình hiện tại.
+
 **Nguyên tắc token:** đọc/quét Unity qua MCP mà output LỚN (`get_hierarchy`, dump components, `read_console` dài, quét prefab/scene) → giao **subagent** chạy và trả tóm tắt; KHÔNG gọi trực tiếp để tránh nuốt JSON to. Subagent chỉ đọc/tóm tắt/verify → chạy **model rẻ** (`model: "haiku"` khi gọi Agent tool).
 
 **Cấu hình Codex:** đọc và áp dụng `../references/codex-settings.md` (tính từ thư mục command) trước khi xử lý task. Resolve option đầu lệnh và cấu hình đã lưu, rồi giữ snapshot cho mọi handoff/retry/tiếp tục. `/pcset` đặt mặc định cho task mới; `--model`/`--effort` chỉ áp dụng task này.

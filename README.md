@@ -2,7 +2,8 @@
 
 A Claude Code marketplace hosting the **`pc-commands`** plugin: slash commands that let Claude team up with **Codex** (OpenAI). Claude plans, orchestrates, and verifies; Codex does the heavy code work (on your OpenAI quota).
 
-- **`/qcvfx <brief>`** — build or review Unity particle VFX and custom textures using the packaged artist skills and the full Claude–Codex workflow. Example: `/qcvfx Tạo vòng sáng combo 5 ô, lưu thành prefab.`
+- **`/pc-commands:qcanim <brief>`** creates, edits or records Unity 2D and 3D animation. The workflow checks the rendered motion against your description or reference at specific frames. [Animation workflow](plugins/pc-commands/skills/qcanim/SKILL.md)
+- **`/qcvfx <brief>`** builds and reviews Unity effects for UI, particles, beams, meshes, shaders and GPU VFX. A small change uses `/pcq`; a complex effect or commercial review uses `/pc`. [VFX workflow](plugins/pc-commands/references/vfx/workflow.md)
 - **`/pc <task>`** — full flow: plan → Codex cross-reviews the plan → approve → Codex executes → Claude verifies + fills in whatever Codex can't do. For larger / riskier tasks.
 - **`/pcq <task>`** — quick flow: short plan → fast approval → hand to Codex (no cross-review) → minimal verify. For light tasks.
 - **`/pcdesgin [UI request or demo]`** — use the demo from `/desgin` (or an explicit reference): Codex implements → Claude visually reviews → Codex fixes until the UI matches. No default ten-retry cap; real access/tool/quota blockers pause with saved progress.
@@ -15,6 +16,7 @@ The marketplace also lists **`task-grid`**: `/grid 2x3` opens parallel tasks in 
 .claude-plugin/marketplace.json              ← marketplace manifest
 plugins/pc-commands/
 ├── .claude-plugin/plugin.json               ← plugin manifest
+├── skills/qcanim/                           ← Unity animation, recording and visual review
 ├── commands/{pc.md, pcq.md, pcdesgin.md, pcset.md, qcset.md, qcvfx.md, pcstatus.md}       ← the slash commands
 └── references/{handoff-contract.md, live-progress.md, codex-settings.md} ← shared handoff and progress rules
 ```
@@ -45,7 +47,7 @@ In Claude Code:
 /plugin install pc-commands@pc-tools
 /reload-plugins
 ```
-Type `/pc`, `/pcq`, `/qcvfx`, or `/pcdesgin` to confirm they loaded.
+Type `/pc`, `/pcq`, `/pc-commands:qcanim`, `/qcvfx`, or `/pcdesgin` to confirm they loaded.
 
 ## Step 3 — Dependencies (REQUIRED — not pulled in automatically)
 
@@ -92,6 +94,28 @@ Replace `MODEL_ID` with the exact ID available to your Codex runtime/account. Op
 Config example: `{ "model": "MODEL_ID", "effort": "high" }`. Missing/null fields omit the corresponding flag. Malformed config is reported before dispatch. Model IDs receive syntax checks only; availability is established by the runtime. Unsupported models/efforts block the handoff instead of silently selecting another model.
 
 The plugin effort interface accepts `none`, `minimal`, `low`, `medium`, `high`, `xhigh`; compatibility also depends on the installed wrapper and selected model. The legacy `spark` alias remains supported. These settings configure the Codex executor, not the Claude orchestrator or Codex desktop app. See the shared [settings rules](plugins/pc-commands/references/codex-settings.md).
+
+## Create or refine Unity VFX
+
+```text
+/qcvfx Tạo mask vòng trắng 128 px trên nền trong suốt, giao PNG.
+/qcvfx Cho vệt sáng đi theo đầu gậy khi nhân vật di chuyển. Đuôi tan trong 0,3 giây và được xóa khi nhân vật dịch chuyển tức thời.
+/qcvfx Dựng cổng URP mở trong 1,2 giây. Viền mesh hiện trước, hạt bị hút vào tâm khi khép. Giao prefab và bản quay từ camera gameplay.
+```
+
+For an existing effect, give its asset path and describe what should change. For a new effect, describe its trigger and the motion you want to see, plus the target device or reference if available. The command checks the project's renderer and available packages before choosing a technique. It includes tools to generate radial meshes, pack flipbooks and capture camera frames for playback and timestamped reviews. [Technique guide](plugins/pc-commands/references/vfx/techniques.md) · [Capture guide](plugins/pc-commands/references/vfx/capture.md)
+
+## Create or record a Unity animation
+
+Run the skill from the Unity project you want to work on. Name the subject and the motion, attach a reference if available, and say whether you want an editable Unity clip, a rendered video, or both.
+
+```text
+/pc-commands:qcanim Tạo clip 2D cho sprite bóng nhảy tại chỗ, đạt đỉnh ở 0,5 giây rồi đáp. Giao .anim và MP4 1 giây, 24 fps.
+/pc-commands:qcanim Xoay rương 3D một vòng quanh trục Y trong 2 giây, camera đứng yên. Xuất MP4 30 fps, kiểm tra chỗ nối vòng.
+/pc-commands:qcanim Quay state Idle sẵn có của Robot từ Game View, xuất MP4 1920×1080 trong 3 giây.
+```
+
+The skill uses the full `/pc` handoff and its saved model/effort settings. A pass requires reviewing the actual playback against the requested poses, timing, framing and loop or ending. The [capture guide](plugins/pc-commands/skills/qcanim/capture.md) also includes an Editor helper for standalone sprite and transform clips in the Built-in Render Pipeline.
 
 ## Match a UI demo (`/pcdesgin`)
 
@@ -149,7 +173,7 @@ Version 0.4.5 keeps one initial scope approval for `/pc` and `/pcq`; in-scope fi
 Each review produces one consolidated issue list, separating `must_fix` from optional `suggestion`. Suggestions do not create fix rounds. After fixes, review covers the reported issues and affected regressions; all required criteria and evidence must pass before acceptance. `/pcdesgin` records `review_mode: compact|staged` and retains its visual acceptance standard in both modes. These workflow changes have only been checked statically, not benchmarked in a live Claude–Codex run.
 
 ## Updating later
-Current version: **0.4.10**.
+Current version: **0.4.12**.
 
 Edit a command → bump `version` in **all three fields** → `git push`. On other machines run `/plugin marketplace update pc-tools` (then `/reload-plugins`) to pull the new version.
 

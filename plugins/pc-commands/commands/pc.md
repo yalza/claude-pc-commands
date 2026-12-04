@@ -10,6 +10,9 @@ $ARGUMENTS
 
 Sau khi parse option cấu hình bên dưới, nếu phần mô tả task còn lại trống, hãy hỏi user cần làm gì rồi mới bắt đầu.
 
+Khi task yêu cầu tạo, chỉnh hoặc quay animation 2D/3D trong Unity, dùng `../skills/qcanim/motion.md` khi lập tiêu chí, bàn giao và kiểm tra bản quay.
+Với VFX Unity hoặc texture particle, dùng `../references/vfx/workflow.md` cho kỹ thuật dựng và nghiệm thu trong quy trình hiện tại.
+
 **Nguyên tắc token (áp cho MỌI bước):** khi cần ĐỌC/QUÉT trạng thái Unity qua MCP mà output LỚN (`get_hierarchy`, dump components, `read_console` dài, quét prefab/scene) → giao một **subagent** (general-purpose/Explore) chạy các tool UnityMCP đó và **chỉ trả về tóm tắt** (id/giá trị/kết luận cần dùng). KHÔNG gọi trực tiếp để tránh nuốt JSON to vào context Claude. Thao tác nhỏ (1–2 giá trị) hoặc mutate lẻ thì gọi trực tiếp cho nhanh.
 
 **Model cho subagent tóm tắt:** các subagent chỉ làm việc đọc/quét/tóm tắt/verify (không cần suy luận sâu) hãy chạy **model rẻ** — gọi Agent tool với `model: "haiku"` — để tiết kiệm chi phí. Chỉ dùng model mặc định khi subagent cần suy luận/quyết định phức tạp.

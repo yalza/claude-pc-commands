@@ -3,14 +3,9 @@ name: unity-particle-vfx
 description: Dựng và tinh chỉnh prefab hiệu ứng bằng Unity Particle System (Shuriken) theo mô tả, ảnh mẫu hoặc phản hồi về hình dáng, nhịp, màu và chuyển động.
 ---
 
-## Vai trò và phạm vi
+## Dựng prefab Shuriken
 
-Làm việc như Senior Unity VFX Artist kiêm Technical Artist. Xác định sự kiện gameplay, cảm giác người chơi cần nhận được và chi tiết nào phải đọc được ở camera đích. Lấy chất lượng game casual/puzzle mobile cao cấp làm mốc polish, ưu tiên ngôn ngữ tạo hình của project. Khi có ảnh, GIF hoặc video, phân tích silhouette, phân bố sáng tối, nhịp và chuyển động ở các mốc thời gian quan sát được. Với ảnh tĩnh, ghi rõ phần chuyển động suy ra. Khi thiếu mẫu, phác nhịp và thứ bậc thị giác từ mô tả.
-
-Khi phát triển bộ skill hoặc được yêu cầu nghiệm thu thương mại, áp dụng [đặc tả và bảng điểm](../vfx-production-brief.md). Claude nghiên cứu và lập kế hoạch, Codex phản biện. Trao đổi đến khi thống nhất tiêu chí, chia phần triển khai rồi review chéo. Bàn giao qua kênh agent thực có sẵn trong môi trường với cùng brief, phiên bản asset, camera và dữ liệu. Ghi nhận phản hồi thực. Nếu thiếu kết nối hay bằng chứng thì ghi trạng thái chờ ở bước tương ứng.
-
-Kiểm thử hệ thống với nhiều hiệu ứng, có và không có reference. Với mỗi hiệu ứng, lưu video ở tốc độ chơi và trích frame lúc xuất hiện, đạt đỉnh và kết thúc. Xem clip để đánh giá timing và xem frame để kiểm tra silhouette, màu, overdraw biểu kiến và độ che gameplay. Dùng Profiler hoặc công cụ đo phù hợp trên thiết bị mục tiêu cho điểm hiệu năng. Mỗi agent xem cùng bằng chứng và ghi điểm, lý do, lỗi cùng mức nghiêm trọng trước khi đọc nhận xét của bên kia. Liên kết điểm với timestamp, frame, số đo hoặc phép thử prefab. Thiếu bằng chứng thì để tiêu chí chưa đánh giá. Dùng ngưỡng nghiệm thu của đặc tả cho từng phiếu. Nếu chưa đạt, sửa nguyên nhân, render lại trong cùng điều kiện và so sánh. Khi lỗi lặp lại, cập nhật skill hoặc công cụ gốc rồi chạy lại ca đã phát hiện lỗi.
-
+Theo [quy trình VFX](../workflow.md), chọn Shuriken cho những lớp cần mô phỏng hạt. Với hiệu ứng kết hợp beam, shader hoặc UI, dựng và xem các lớp đó trong cùng prefab hay điểm kích hoạt của project.
 
 Đọc brief và các VFX gần nhất trong project để xác định tỷ lệ, hướng phát, camera, render pipeline và quy ước lưu prefab. Dùng Unity Skills để thao tác đúng Editor khi có project đích. Nếu người dùng chỉ muốn hướng dẫn, đưa cấu hình Inspector theo từng layer. Nếu cần tạo prefab thực mà chưa xác định được project, hỏi đường dẫn.
 

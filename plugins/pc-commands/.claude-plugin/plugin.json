@@ -1,7 +1,7 @@
 {
   "name": "pc-commands",
-  "version": "0.4.10",
-  "description": "/pc, /pcq, /pcdesgin, /qcvfx (Unity particle VFX), /pcstatus and /pcset (/qcset) slash commands: Claude plans + orchestrates + verifies, Codex executes the heavy code work.",
+  "version": "0.4.12",
+  "description": "Claude plans and verifies Codex tasks with /pc, /pcq and /pcdesgin. Use /qcanim for Unity animation and recording, /qcvfx for real-time VFX and textures, and /pcset (/qcset) for executor settings. Includes /pcstatus.",
   "author": {
     "name": "yalza"
   }
