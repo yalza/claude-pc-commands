@@ -69,11 +69,11 @@ And the **Codex plugin** (provides the `codex:codex-rescue` subagent):
 
 ## Codex model + effort (`/pcset`)
 
-Use `/pcset` to choose the Codex executor model and reasoning effort for new tasks. Settings persist in `~/.claude/pc-codex.json` (Windows: `%USERPROFILE%\.claude\pc-codex.json`). Open the same picker with `/qcset`. It reads the local Codex Desktop and CLI model catalogs and shows GPT-6.2 Sol and Astra first when listed. You can browse more models, enter an exact ID, keep the saved choice, or restore the Codex default. Your executor determines access when a task runs.
+Use `/pcset` to choose the Codex executor model and reasoning effort for new tasks. Settings persist in `~/.claude/pc-codex.json` (Windows: `%USERPROFILE%\.claude\pc-codex.json`). Open the same picker with `/qcset`. It reads the local Codex Desktop and CLI model catalogs and shows GPT-6.3 Astra, GPT-6.2 Sol, and GPT-6.2 Astra first when listed. You can browse more models, enter an exact ID, keep the saved choice, or restore the Codex default. Your executor determines access when a task runs.
 
 ```text
 /pcset                         # interactive model + effort selection
-/qcset model gpt-6.2-sol        # save GPT-6.2 Sol and keep the current effort
+/qcset model gpt-6.3-astra      # save GPT-6.3 Astra and keep the current effort
 /pcset MODEL_ID high            # save both
 /pcset effort medium            # change effort only
 /pcset model default            # remove model override; keep effort
@@ -158,7 +158,7 @@ The [read-only report](plugins/pc-commands/scripts/pc-metrics.cjs) summarizes ea
 New `/pc` and `/pcq` task records carry `pc_metrics` with `approved_at`, `first_evidence_at`, `first_review_status` and `accepted_at`. A missing timestamp is `null`. Time to first evidence comes from the check or artifact itself, and may precede the executor's final response. These are elapsed workflow times. The CLI's prompt-size estimate is a separate measurement.
 
 ## Updating later
-Current version: **0.4.13**.
+Current version: **0.4.14**.
 
 Edit a command → bump `version` in **all three fields** → `git push`. On other machines run `/plugin marketplace update pc-tools` (then `/reload-plugins`) to pull the new version.
 
