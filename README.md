@@ -5,6 +5,7 @@ A Claude Code marketplace hosting the **`pc-commands`** plugin: slash commands t
 - **`/pc-commands:qcanim <brief>`** creates, edits or records Unity 2D and 3D animation. The workflow checks the rendered motion against your description or reference at specific frames. [Animation workflow](plugins/pc-commands/skills/qcanim/SKILL.md)
 - **`/qcvfx <brief>`** builds and reviews Unity effects for UI, particles, beams, meshes, shaders and GPU VFX. A small change uses `/pcq`; a complex effect or commercial review uses `/pc`. [VFX workflow](plugins/pc-commands/references/vfx/workflow.md)
 - **`/animal-art <brief>`** creates and verifies new or reskinned Animal Makeover ASMR MiniGames art packs. It locks an art bible, generates a hero asset before the batch, validates PNG alpha and padding, and leaves a manifest plus QA report. [Art workflow](plugins/pc-commands/skills/animal-art/SKILL.md)
+- **`/creative-video-verify <brief>`** applies `$creative-video-verify` to create and verify a creative video against a supplied reference and brief. It locks shot fingerprints, measures timing and composition, compares rendered anchors with overlays, and retries failed criteria with evidence. [Creative video workflow](plugins/pc-commands/skills/creative-video-verify/SKILL.md)
 - **`/pc <task>`** handles larger or riskier changes. Codex reviews the plan, the user approves the scope, and Claude verifies the delivered work against the agreed criteria.
 - **`/pcq <task>`** takes a small, well-defined change from a short plan straight to approval. Codex implements it and Claude checks the result.
 - **`/pcdesgin [UI request or demo]`** — use the demo from `/desgin` (or an explicit reference): Codex implements → Claude visually reviews → Codex fixes until the UI matches. No default ten-retry cap; real access/tool/quota blockers pause with saved progress.
@@ -17,8 +18,8 @@ The marketplace also lists **`task-grid`**: `/grid 2x3` opens parallel tasks in 
 .claude-plugin/marketplace.json              ← marketplace manifest
 plugins/pc-commands/
 ├── .claude-plugin/plugin.json               ← plugin manifest
-├── skills/{qcanim,animal-art}/               ← Unity animation and controlled game-art workflows
-├── commands/{pc.md, pcq.md, pcdesgin.md, animal-art.md, pcset.md, qcset.md, qcvfx.md, pcstatus.md} ← the slash commands
+├── skills/{qcanim,animal-art,creative-video-verify}/ ← Unity animation, game-art and reference-verified video workflows
+├── commands/{pc.md, pcq.md, pcdesgin.md, animal-art.md, creative-video-verify.md, pcset.md, qcset.md, qcvfx.md, pcstatus.md} ← the slash commands
 ├── references/{pc-execution.md, pc-recovery.md, handoff-contract.md, codex-settings.md}    ← execution, recovery and handoff rules
 └── scripts/pc-metrics.cjs                    ← report timing and first-review outcomes
 ```
@@ -49,7 +50,7 @@ In Claude Code:
 /plugin install pc-commands@pc-tools
 /reload-plugins
 ```
-Type `/pc`, `/pcq`, `/pc-commands:qcanim`, `/animal-art`, `/qcvfx`, or `/pcdesgin` to confirm they loaded.
+Type `/pc`, `/pcq`, `/pc-commands:qcanim`, `/animal-art`, `/creative-video-verify`, `/qcvfx`, or `/pcdesgin` to confirm they loaded. Invoke `$creative-video-verify` when a creative video must match a reference and brief with measured QA.
 
 ## Step 3 — Dependencies (REQUIRED — not pulled in automatically)
 
@@ -169,7 +170,7 @@ The [read-only report](plugins/pc-commands/scripts/pc-metrics.cjs) summarizes ea
 New `/pc` and `/pcq` task records carry `pc_metrics` with `approved_at`, `first_evidence_at`, `first_review_status` and `accepted_at`. A missing timestamp is `null`. Time to first evidence comes from the check or artifact itself, and may precede the executor's final response. These are elapsed workflow times. The CLI's prompt-size estimate is a separate measurement.
 
 ## Updating later
-Current version: **0.4.18**.
+Current version: **0.4.19**.
 
 Edit a command → bump `version` in **all three fields** → `git push`. On other machines run `/plugin marketplace update pc-tools` (then `/reload-plugins`) to pull the new version.
 
@@ -258,4 +259,3 @@ grid 2x3
 - `/pcq` still keeps **one quick approval gate** before Codex touches any file.
 - Heavy Unity MCP reads (large `get_hierarchy`, component dumps, long console) should be delegated to a subagent that returns a summary, to avoid bloating Claude's context.
 - A public repo means the command contents are world-readable (nothing sensitive here).
-

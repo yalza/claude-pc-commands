@@ -1,0 +1,58 @@
+{
+  "reference": {
+    "path": "reference/input.mp4",
+    "read_with": "ffprobe",
+    "metadata": {
+      "duration_seconds": 0.0,
+      "width": 0,
+      "height": 0,
+      "fps": "0/1",
+      "frame_count": 0,
+      "has_audio": false
+    }
+  },
+  "timebase": {
+    "reference_fps": 30,
+    "output_fps": 30,
+    "mapping": "output_time = reference_time",
+    "offset_seconds": 0.0
+  },
+  "aspect_mapping": {
+    "source_canvas": "1080x1920",
+    "output_canvas": "1080x1920",
+    "crop_window_norm": [0.0, 0.0, 1.0, 1.0],
+    "orientation": "same",
+    "rule": "map normalized anchors after crop, before comparison"
+  },
+  "anchors": [
+    {
+      "id": "hook",
+      "reference_time": 0.0,
+      "frame": 0,
+      "purpose": "first readable composition",
+      "observations": [
+        "subject bounding box",
+        "camera angle",
+        "background palette",
+        "text placement"
+      ],
+      "evidence": "reference/anchors/hook.png"
+    }
+  ],
+  "shots": [],
+  "events": [],
+  "allowed_to_learn": [
+    "timing structure",
+    "camera grammar",
+    "composition principles",
+    "color relationship"
+  ],
+  "must_create_original": [
+    "footage",
+    "audio",
+    "logo",
+    "copy",
+    "character identity"
+  ],
+  "analysis_notes": []
+}

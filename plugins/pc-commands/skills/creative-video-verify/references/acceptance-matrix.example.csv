@@ -1,0 +1,8 @@
+shot_id,criterion_id,source_timecode,output_timecode,metric,target,tolerance,evidence,status,mandatory
+S01,S01-CONT-01,00:00:00.000-00:00:02.000,00:00:00.000-00:00:02.000,subject_count,one primary subject,0 duplicates,qa/S01-subject.png,pending,true
+S01,S01-COMP-01,00:00:01.200,00:00:01.200,subject_bbox_norm,"0.72,0.48,0.32,0.68","0.02 each",qa/S01-framing-overlay.png,pending,true
+S01,S01-MOTION-01,00:00:00.800,00:00:00.800,event_contact_frame,contact pose,1 frame,qa/S01-contact.json,pending,true
+S01,S01-LOOK-01,00:00:00.800,00:00:00.800,palette,approved palette,no unintended hue shift,qa/S01-palette.png,pending,true
+S01,S01-TEXT-01,00:00:01.100-00:00:01.900,00:00:01.100-00:00:01.900,text_ocr,same approved copy,0 characters,qa/S01-ocr.json,pending,true
+S01,S01-AUDIO-01,00:00:00.800,00:00:00.800,audio_sync,impact SFX on contact,1 frame,qa/S01-audio-sync.json,unverified,false
+S01,S01-TECH-01,full,full,delivery_contract,"1920x1080, 30 fps, H.264, stereo",exact,qa/ffprobe.json,pending,true

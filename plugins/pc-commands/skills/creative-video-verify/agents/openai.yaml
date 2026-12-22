@@ -1,0 +1,4 @@
+interface:
+  display_name: "Creative Video Verify"
+  short_description: "Quay video bám sát reference và brief"
+  default_prompt: "Use $creative-video-verify to produce and verify a creative video against the brief and reference."
