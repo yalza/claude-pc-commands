@@ -1,6 +1,6 @@
 # Prompt templates cho animal-art
 
-Giữ nguyên phần `art_bible` trong cùng một batch. Chỉ thay `subject`, `pose` hoặc `state_delta`.
+Giữ nguyên phần `art_bible` trong cùng một batch. Với art mới, thay `subject` và `concept`. Với reskin, thay `source_asset` và `reskin_delta`. Với variant, thay `state_delta`.
 
 ## Style lock sheet
 
@@ -22,6 +22,27 @@ Canvas: {width}x{height}, centered anchor {anchor}, at least {padding}% safe mar
 One complete subject only. Preserve all ears, feet, tail, tools, fur tufts, and intended accessories inside the canvas.
 True transparent alpha background with clean anti-aliased edges. No cast shadow unless explicitly requested.
 No text, logo, watermark, border, frame, duplicate limbs, extra eyes, extra objects, scenery, matte, halo, or crop.
+```
+
+
+## New asset
+
+```text
+Create a new production-ready Unity 2D game asset for {game_name}.
+Concept: {concept}.
+Subject and silhouette: {subject}.
+Gameplay role: {gameplay_role}.
+Use the locked art bible for camera, proportions language, outline, palette, lighting, material and readability. Design the subject from scratch while keeping the same visual family as the other assets.
+Canvas: {width}x{height}, centered anchor {anchor}, at least {padding}% safe margin on every side.
+One complete subject only. True transparent alpha background with clean anti-aliased edges. No text, logo, watermark, border, duplicate parts, scenery, matte, halo or crop.
+```
+
+## Reskin asset
+
+```text
+Reskin source asset {source_asset} while preserving its approved silhouette, pose, camera, canvas, scale and anchor.
+Change only this reskin delta: {reskin_delta}.
+Keep the locked art bible and all non-target details unchanged. True transparent alpha, same safe margin, no crop, matte, halo, text or watermark.
 ```
 
 ## State or variant

@@ -33,6 +33,30 @@ def check_asset(item: dict[str, Any], root: Path, Image: Any, manifest_errors: l
         result["errors"].append("missing_file")
         return result
     try:
+        runtime_width = item.get("runtime_width", item.get("width"))
+        runtime_height = item.get("runtime_height", item.get("height"))
+        if runtime_width is not None and int(runtime_width) != int(item.get("width", runtime_width)):
+            result["errors"].append("width_does_not_match_runtime_width")
+        if runtime_height is not None and int(runtime_height) != int(item.get("height", runtime_height)):
+            result["errors"].append("height_does_not_match_runtime_height")
+        master_rel = item.get("master_path")
+        if master_rel:
+            master_path = Path(master_rel)
+            if not master_path.is_absolute():
+                master_path = root / master_path
+            if not master_path.exists():
+                result["errors"].append("missing_master_file")
+            else:
+                with Image.open(master_path) as master:
+                    result["master_width"], result["master_height"] = master.size
+                    source_width = int(item.get("source_width", master.width))
+                    source_height = int(item.get("source_height", master.height))
+                    if master.width != source_width or master.height != source_height:
+                        result["errors"].append("master_dimensions_mismatch")
+                    if runtime_width and master.width < int(runtime_width) * 4:
+                        result["errors"].append("master_below_4x_runtime_width")
+                    if runtime_height and master.height < int(runtime_height) * 4:
+                        result["errors"].append("master_below_4x_runtime_height")
         with Image.open(path) as im:
             if im.format != "PNG":
                 result["errors"].append(f"format_is_not_PNG:{im.format or 'unknown'}")
