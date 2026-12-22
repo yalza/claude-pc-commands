@@ -4,6 +4,7 @@ A Claude Code marketplace hosting the **`pc-commands`** plugin: slash commands t
 
 - **`/pc-commands:qcanim <brief>`** creates, edits or records Unity 2D and 3D animation. The workflow checks the rendered motion against your description or reference at specific frames. [Animation workflow](plugins/pc-commands/skills/qcanim/SKILL.md)
 - **`/qcvfx <brief>`** builds and reviews Unity effects for UI, particles, beams, meshes, shaders and GPU VFX. A small change uses `/pcq`; a complex effect or commercial review uses `/pc`. [VFX workflow](plugins/pc-commands/references/vfx/workflow.md)
+- **`/animal-art <brief>`** creates and verifies a consistent Animal Makeover ASMR MiniGames reskin pack. It locks an art bible, generates a hero asset before the batch, validates PNG alpha and padding, and leaves a manifest plus QA report. [Art workflow](plugins/pc-commands/skills/animal-art/SKILL.md)
 - **`/pc <task>`** handles larger or riskier changes. Codex reviews the plan, the user approves the scope, and Claude verifies the delivered work against the agreed criteria.
 - **`/pcq <task>`** takes a small, well-defined change from a short plan straight to approval. Codex implements it and Claude checks the result.
 - **`/pcdesgin [UI request or demo]`** — use the demo from `/desgin` (or an explicit reference): Codex implements → Claude visually reviews → Codex fixes until the UI matches. No default ten-retry cap; real access/tool/quota blockers pause with saved progress.
@@ -16,8 +17,8 @@ The marketplace also lists **`task-grid`**: `/grid 2x3` opens parallel tasks in 
 .claude-plugin/marketplace.json              ← marketplace manifest
 plugins/pc-commands/
 ├── .claude-plugin/plugin.json               ← plugin manifest
-├── skills/qcanim/                           ← Unity animation, recording and visual review
-├── commands/{pc.md, pcq.md, pcdesgin.md, pcset.md, qcset.md, qcvfx.md, pcstatus.md}       ← the slash commands
+├── skills/{qcanim,animal-art}/               ← Unity animation and controlled game-art workflows
+├── commands/{pc.md, pcq.md, pcdesgin.md, animal-art.md, pcset.md, qcset.md, qcvfx.md, pcstatus.md} ← the slash commands
 ├── references/{pc-execution.md, pc-recovery.md, handoff-contract.md, codex-settings.md}    ← execution, recovery and handoff rules
 └── scripts/pc-metrics.cjs                    ← report timing and first-review outcomes
 ```
@@ -48,7 +49,7 @@ In Claude Code:
 /plugin install pc-commands@pc-tools
 /reload-plugins
 ```
-Type `/pc`, `/pcq`, `/pc-commands:qcanim`, `/qcvfx`, or `/pcdesgin` to confirm they loaded.
+Type `/pc`, `/pcq`, `/pc-commands:qcanim`, `/animal-art`, `/qcvfx`, or `/pcdesgin` to confirm they loaded.
 
 ## Step 3 — Dependencies (REQUIRED — not pulled in automatically)
 
@@ -118,6 +119,16 @@ Run the skill from the Unity project you want to work on. Name the subject and t
 
 The skill uses the full `/pc` handoff and its saved model/effort settings. A pass requires reviewing the actual playback against the requested poses, timing, framing and loop or ending. The [capture guide](plugins/pc-commands/skills/qcanim/capture.md) also includes an Editor helper for standalone sprite and transform clips in the Built-in Render Pipeline.
 
+## Generate game art for an Animal Makeover reskin (`/animal-art`)
+
+Run this in the game project or an output workspace with references attached:
+
+```text
+/animal-art Tạo bộ chó con before/after, 1024x1024 PNG RGBA, cùng camera 3/4 và style pastel. Giữ toàn thân, chừa 12% lề, không nền, không chữ. Dùng ảnh style-ref.png làm art bible.
+```
+
+The workflow uses `/pcset gpt-6.3-astra high` when that model is available for planning, prompting and review. The built-in image generator may select its own image backend, so the handoff records the backend actually returned instead of claiming an unsupported image model. A style lock and hero asset are reviewed before the rest of the batch. `validate_art.py` checks dimensions, RGBA alpha, subject bounds, safe padding and possible matte halos. Only assets with current evidence are copied to `art/final` or marked approved.
+
 ## Match a UI demo (`/pcdesgin`)
 
 After `/desgin` produces a demo in the current conversation, run:
@@ -158,7 +169,7 @@ The [read-only report](plugins/pc-commands/scripts/pc-metrics.cjs) summarizes ea
 New `/pc` and `/pcq` task records carry `pc_metrics` with `approved_at`, `first_evidence_at`, `first_review_status` and `accepted_at`. A missing timestamp is `null`. Time to first evidence comes from the check or artifact itself, and may precede the executor's final response. These are elapsed workflow times. The CLI's prompt-size estimate is a separate measurement.
 
 ## Updating later
-Current version: **0.4.14**.
+Current version: **0.4.16**.
 
 Edit a command → bump `version` in **all three fields** → `git push`. On other machines run `/plugin marketplace update pc-tools` (then `/reload-plugins`) to pull the new version.
 
