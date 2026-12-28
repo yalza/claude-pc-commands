@@ -1,0 +1,277 @@
+{
+  ".claude-plugin/marketplace.json": {
+    "mtime": 1798016328.3102562,
+    "seen": 1798426511.4109218,
+    "ast_hash": "067a661e973d4a51ec3952a914e69c8e",
+    "semantic_hash": "067a661e973d4a51ec3952a914e69c8e",
+    "ast_empty": true
+  },
+  ".codex/hooks.json": {
+    "mtime": 1798425886.5973375,
+    "seen": 1798426511.4109218,
+    "ast_hash": "5ebef3dd159986e465ab65e4014107ec",
+    "semantic_hash": "5ebef3dd159986e465ab65e4014107ec",
+    "ast_empty": true
+  },
+  "plugins/pc-commands/.claude-plugin/plugin.json": {
+    "mtime": 1798016328.3102562,
+    "seen": 1798426511.4109218,
+    "ast_hash": "1c8999893602568243139ec42c7756f2",
+    "semantic_hash": "1c8999893602568243139ec42c7756f2",
+    "ast_empty": true
+  },
+  "plugins/pc-commands/references/vfx/scripts/CameraFrames.cs": {
+    "mtime": 1796352453.675302,
+    "seen": 1798426511.4109218,
+    "ast_hash": "d2fcbbe74f0419ccf2d2ba15c4f4106a",
+    "semantic_hash": "d2fcbbe74f0419ccf2d2ba15c4f4106a"
+  },
+  "plugins/pc-commands/references/vfx/scripts/radial_mesh.py": {
+    "mtime": 1796352566.3671582,
+    "seen": 1798426511.4109218,
+    "ast_hash": "6ccb07d029327236aa400f84725f0b48",
+    "semantic_hash": "6ccb07d029327236aa400f84725f0b48"
+  },
+  "plugins/pc-commands/references/vfx/vfx-particle-texture/scripts/frames.py": {
+    "mtime": 1796352566.3671582,
+    "seen": 1798426511.4109218,
+    "ast_hash": "f54e047113c8b86196e0c1dcb51241f5",
+    "semantic_hash": "f54e047113c8b86196e0c1dcb51241f5"
+  },
+  "plugins/pc-commands/references/vfx/vfx-particle-texture/scripts/mask.py": {
+    "mtime": 1796270925.5781636,
+    "seen": 1798426511.4109218,
+    "ast_hash": "13c2cd06c5828669ad616fe5c12dd8b1",
+    "semantic_hash": "13c2cd06c5828669ad616fe5c12dd8b1"
+  },
+  "plugins/pc-commands/scripts/list-models.cjs": {
+    "mtime": 1795590550.4651332,
+    "seen": 1798426511.4109218,
+    "ast_hash": "3c5d7d72c06872b1c5986b32e024e663",
+    "semantic_hash": "3c5d7d72c06872b1c5986b32e024e663"
+  },
+  "plugins/pc-commands/scripts/pc-metrics.cjs": {
+    "mtime": 1796355364.6557002,
+    "seen": 1798426511.4109218,
+    "ast_hash": "f1a80fc6008c8af05c198aa53c0f236f",
+    "semantic_hash": "f1a80fc6008c8af05c198aa53c0f236f"
+  },
+  "plugins/pc-commands/skills/animal-art/references/manifest.example.json": {
+    "mtime": 1797904908.49086,
+    "seen": 1798426511.4109218,
+    "ast_hash": "cd1311388f61ac2a17e9e2c707c79f74",
+    "semantic_hash": "cd1311388f61ac2a17e9e2c707c79f74",
+    "ast_empty": true
+  },
+  "plugins/pc-commands/skills/animal-art/scripts/resize_mini_asset.py": {
+    "mtime": 1797904775.8322186,
+    "seen": 1798426511.4109218,
+    "ast_hash": "a568f7b67c9b30a5dfb77773648d39b8",
+    "semantic_hash": "a568f7b67c9b30a5dfb77773648d39b8"
+  },
+  "plugins/pc-commands/skills/animal-art/scripts/validate_art.py": {
+    "mtime": 1797904721.6589935,
+    "seen": 1798426511.4109218,
+    "ast_hash": "94b83ae9cdd73b4090bf29615c2af177",
+    "semantic_hash": "94b83ae9cdd73b4090bf29615c2af177"
+  },
+  "plugins/pc-commands/skills/creative-video-verify/agents/openai.yaml": {
+    "mtime": 1797914608.7382345,
+    "seen": 1798426511.4119332,
+    "ast_hash": "542b306fea8b62bc9b24d6484c4bd684",
+    "semantic_hash": "542b306fea8b62bc9b24d6484c4bd684"
+  },
+  "plugins/pc-commands/skills/creative-video-verify/references/reference-analysis.example.json": {
+    "mtime": 1797915040.4618087,
+    "seen": 1798426511.4119332,
+    "ast_hash": "1e16f1d9587797ad54e4855f421aa66a",
+    "semantic_hash": "1e16f1d9587797ad54e4855f421aa66a",
+    "ast_empty": true
+  },
+  "plugins/pc-commands/skills/qcanim/scripts/CaptureClipFrames.cs": {
+    "mtime": 1796350732.3613913,
+    "seen": 1798426511.4119332,
+    "ast_hash": "1395fba11128d306dda03be7a1b6f337",
+    "semantic_hash": "1395fba11128d306dda03be7a1b6f337"
+  },
+  "AGENTS.md": {
+    "mtime": 1798426498.710853,
+    "seen": 1798426554.478413,
+    "ast_hash": "1b792af729469e99bf96f778a3de8016",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1798016328.3120158,
+    "seen": 1798426554.478413,
+    "ast_hash": "40c44964673178ec5e0ffcbdcae05a06",
+    "semantic_hash": ""
+  },
+  "plugins/pc-commands/commands/animal-art.md": {
+    "mtime": 1798016282.737595,
+    "seen": 1798426554.478413,
+    "ast_hash": "016149545c9afd7632c6e681b67ff6fd",
+    "semantic_hash": ""
+  },
+  "plugins/pc-commands/commands/creative-video-verify.md": {
+    "mtime": 1797915007.941874,
+    "seen": 1798426554.478413,
+    "ast_hash": "f345518ff76ba18b8aca9f6b9c227fd7",
+    "semantic_hash": ""
+  },
+  "plugins/pc-commands/commands/pc.md": {
+    "mtime": 1796354943.4157434,
+    "seen": 1798426554.478413,
+    "ast_hash": "31ede43342115be2d3809e33fa80d220",
+    "semantic_hash": ""
+  },
+  "plugins/pc-commands/commands/pcdesgin.md": {
+    "mtime": 1793268426.594563,
+    "seen": 1798426554.478413,
+    "ast_hash": "a96afaeb3b75a513718df48820307e91",
+    "semantic_hash": ""
+  },
+  "plugins/pc-commands/commands/pcq.md": {
+    "mtime": 1796354943.417331,
+    "seen": 1798426554.478413,
+    "ast_hash": "453ae57e8ecb1adeed52f60b3c21790e",
+    "semantic_hash": ""
+  },
+  "plugins/pc-commands/commands/pcset.md": {
+    "mtime": 1797471972.7877681,
+    "seen": 1798426554.478413,
+    "ast_hash": "1700e48f78500005075ec474bf65e36e",
+    "semantic_hash": ""
+  },
+  "plugins/pc-commands/commands/pcstatus.md": {
+    "mtime": 1793154109.8539243,
+    "seen": 1798426554.478413,
+    "ast_hash": "b6f8819a6cc6e5cb6d9ac19eaa69a5c3",
+    "semantic_hash": ""
+  },
+  "plugins/pc-commands/commands/qcset.md": {
+    "mtime": 1795590550.4661324,
+    "seen": 1798426554.478413,
+    "ast_hash": "a8148becbbeb443cf5bbc0911f211bbc",
+    "semantic_hash": ""
+  },
+  "plugins/pc-commands/commands/qcvfx.md": {
+    "mtime": 1796352763.2224746,
+    "seen": 1798426554.478413,
+    "ast_hash": "9440efd0d88164f833be910308953e30",
+    "semantic_hash": ""
+  },
+  "plugins/pc-commands/references/codex-settings.md": {
+    "mtime": 1793268343.6285157,
+    "seen": 1798426554.478413,
+    "ast_hash": "48d67a29d0fc45a3f4dd643e6a11b0bc",
+    "semantic_hash": ""
+  },
+  "plugins/pc-commands/references/handoff-contract.md": {
+    "mtime": 1796354943.418788,
+    "seen": 1798426554.478413,
+    "ast_hash": "3fae348c24ae2de85769f45353eebb7b",
+    "semantic_hash": ""
+  },
+  "plugins/pc-commands/references/live-progress.md": {
+    "mtime": 1793154109.854924,
+    "seen": 1798426554.478413,
+    "ast_hash": "df411654ec4d1942316d7a5883b767f5",
+    "semantic_hash": ""
+  },
+  "plugins/pc-commands/references/pc-execution.md": {
+    "mtime": 1796355344.2231634,
+    "seen": 1798426554.478413,
+    "ast_hash": "0706c8eb7739c5291f1732d35519a43f",
+    "semantic_hash": ""
+  },
+  "plugins/pc-commands/references/pc-recovery.md": {
+    "mtime": 1796354680.6213548,
+    "seen": 1798426554.478413,
+    "ast_hash": "5a17f7e0443a8696da3f76f6c7b14522",
+    "semantic_hash": ""
+  },
+  "plugins/pc-commands/references/vfx/capture.md": {
+    "mtime": 1796353001.5987358,
+    "seen": 1798426554.478413,
+    "ast_hash": "f88b3fcc0ca8f421f9dcbc8f16cd5a74",
+    "semantic_hash": ""
+  },
+  "plugins/pc-commands/references/vfx/techniques.md": {
+    "mtime": 1796352763.2229886,
+    "seen": 1798426554.478413,
+    "ast_hash": "62b3c3cb2bb388992153677f037b65aa",
+    "semantic_hash": ""
+  },
+  "plugins/pc-commands/references/vfx/unity-particle-vfx/SKILL.md": {
+    "mtime": 1796351824.195705,
+    "seen": 1798426554.478413,
+    "ast_hash": "720a5da0a71e9b14890fef249fb51036",
+    "semantic_hash": ""
+  },
+  "plugins/pc-commands/references/vfx/vfx-particle-texture/SKILL.md": {
+    "mtime": 1796351934.8673494,
+    "seen": 1798426554.478413,
+    "ast_hash": "f5efc9d59874280d5672e693b7b78a92",
+    "semantic_hash": ""
+  },
+  "plugins/pc-commands/references/vfx/vfx-production-brief.md": {
+    "mtime": 1796271329.9149652,
+    "seen": 1798426554.478413,
+    "ast_hash": "1b60bb387762fa55bad93f7a69735ca1",
+    "semantic_hash": ""
+  },
+  "plugins/pc-commands/references/vfx/workflow.md": {
+    "mtime": 1796353001.5974307,
+    "seen": 1798426554.478413,
+    "ast_hash": "48fd17b09dae924afef44060d5db3089",
+    "semantic_hash": ""
+  },
+  "plugins/pc-commands/skills/animal-art/SKILL.md": {
+    "mtime": 1798016282.7360659,
+    "seen": 1798426554.478413,
+    "ast_hash": "5ef7e2ebca919ecd2db26d2c9496ca81",
+    "semantic_hash": ""
+  },
+  "plugins/pc-commands/skills/animal-art/prompt-templates.md": {
+    "mtime": 1797904891.0737183,
+    "seen": 1798426554.478413,
+    "ast_hash": "ac80c311fecda08c9de382cf157968f4",
+    "semantic_hash": ""
+  },
+  "plugins/pc-commands/skills/animal-art/references/level-art-contract.md": {
+    "mtime": 1798016282.7360659,
+    "seen": 1798426554.478413,
+    "ast_hash": "08488359b467573373b384207fd467ab",
+    "semantic_hash": ""
+  },
+  "plugins/pc-commands/skills/creative-video-verify/SKILL.md": {
+    "mtime": 1797915040.4618087,
+    "seen": 1798426554.478413,
+    "ast_hash": "21a228c95cc1abc477240139969959f2",
+    "semantic_hash": ""
+  },
+  "plugins/pc-commands/skills/creative-video-verify/references/acceptance-matrix.md": {
+    "mtime": 1797914997.8404124,
+    "seen": 1798426554.478413,
+    "ast_hash": "be6d16a0e9f3e90a6e0696b8c87ddd94",
+    "semantic_hash": ""
+  },
+  "plugins/pc-commands/skills/qcanim/SKILL.md": {
+    "mtime": 1796350866.1883724,
+    "seen": 1798426554.478413,
+    "ast_hash": "dc5ecf3089def1fbbe7ec7af141caf7a",
+    "semantic_hash": ""
+  },
+  "plugins/pc-commands/skills/qcanim/capture.md": {
+    "mtime": 1796351074.476854,
+    "seen": 1798426554.478413,
+    "ast_hash": "c5af2c9b93291cd134ef412ef31e33cc",
+    "semantic_hash": ""
+  },
+  "plugins/pc-commands/skills/qcanim/motion.md": {
+    "mtime": 1796350866.190896,
+    "seen": 1798426554.478413,
+    "ast_hash": "2d4b9bcc9b439d8434254b6446786ae1",
+    "semantic_hash": ""
+  }
+}

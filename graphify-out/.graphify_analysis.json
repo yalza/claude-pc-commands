@@ -1,0 +1,190 @@
+{
+  "communities": {
+    "0": [
+      "argparse",
+      "math",
+      "pathlib",
+      "pil",
+      "plugins_pc_commands_references_vfx_scripts_radial_mesh",
+      "plugins_pc_commands_references_vfx_scripts_radial_mesh_main",
+      "plugins_pc_commands_references_vfx_scripts_radial_mesh_rationale_1",
+      "plugins_pc_commands_references_vfx_scripts_radial_mesh_write_mesh",
+      "plugins_pc_commands_references_vfx_vfx_particle_texture_scripts_frames",
+      "plugins_pc_commands_references_vfx_vfx_particle_texture_scripts_frames_atlas",
+      "plugins_pc_commands_references_vfx_vfx_particle_texture_scripts_frames_main",
+      "plugins_pc_commands_references_vfx_vfx_particle_texture_scripts_frames_rationale_1",
+      "plugins_pc_commands_references_vfx_vfx_particle_texture_scripts_frames_review_sheet",
+      "plugins_pc_commands_references_vfx_vfx_particle_texture_scripts_frames_sequence",
+      "plugins_pc_commands_references_vfx_vfx_particle_texture_scripts_mask",
+      "plugins_pc_commands_references_vfx_vfx_particle_texture_scripts_mask_main",
+      "plugins_pc_commands_references_vfx_vfx_particle_texture_scripts_mask_rationale_1",
+      "re"
+    ],
+    "1": [
+      "json",
+      "path",
+      "plugins_pc_commands_skills_animal_art_scripts_resize_mini_asset",
+      "plugins_pc_commands_skills_animal_art_scripts_resize_mini_asset_main",
+      "plugins_pc_commands_skills_animal_art_scripts_resize_mini_asset_py_any",
+      "plugins_pc_commands_skills_animal_art_scripts_resize_mini_asset_rationale_2",
+      "plugins_pc_commands_skills_animal_art_scripts_resize_mini_asset_resize_premultiplied",
+      "plugins_pc_commands_skills_animal_art_scripts_validate_art",
+      "plugins_pc_commands_skills_animal_art_scripts_validate_art_check_asset",
+      "plugins_pc_commands_skills_animal_art_scripts_validate_art_load_manifest",
+      "plugins_pc_commands_skills_animal_art_scripts_validate_art_main",
+      "plugins_pc_commands_skills_animal_art_scripts_validate_art_py_any",
+      "plugins_pc_commands_skills_animal_art_scripts_validate_art_rationale_2",
+      "sys",
+      "typing",
+      "warnings"
+    ],
+    "2": [
+      "plugins_pc_commands_scripts_list_models",
+      "plugins_pc_commands_scripts_list_models_fs",
+      "plugins_pc_commands_scripts_list_models_models",
+      "plugins_pc_commands_scripts_list_models_os",
+      "plugins_pc_commands_scripts_list_models_path",
+      "plugins_pc_commands_scripts_pc_metrics",
+      "plugins_pc_commands_scripts_pc_metrics_durations",
+      "plugins_pc_commands_scripts_pc_metrics_fs",
+      "plugins_pc_commands_scripts_pc_metrics_groups",
+      "plugins_pc_commands_scripts_pc_metrics_path",
+      "plugins_pc_commands_scripts_pc_metrics_readmetrics",
+      "plugins_pc_commands_scripts_pc_metrics_summarize",
+      "plugins_pc_commands_scripts_pc_metrics_timestamp",
+      "ref_node_fs",
+      "ref_node_os",
+      "ref_node_path"
+    ],
+    "3": [
+      "animationclip",
+      "camera",
+      "gameobject",
+      "idisposable",
+      "plugins_pc_commands_references_vfx_scripts_cameraframes_pccommands_vfxpreview_cameraframes",
+      "plugins_pc_commands_references_vfx_scripts_cameraframes_pccommands_vfxpreview_cameraframes_cameraframes",
+      "plugins_pc_commands_references_vfx_scripts_cameraframes_pccommands_vfxpreview_cameraframes_capture",
+      "plugins_pc_commands_references_vfx_scripts_cameraframes_pccommands_vfxpreview_cameraframes_count",
+      "plugins_pc_commands_references_vfx_scripts_cameraframes_pccommands_vfxpreview_cameraframes_dispose",
+      "plugins_pc_commands_skills_qcanim_scripts_captureclipframes_pccommands_animationpreview_captureclipframes",
+      "plugins_pc_commands_skills_qcanim_scripts_captureclipframes_pccommands_animationpreview_captureclipframes_write",
+      "rendertexture",
+      "texture2d"
+    ],
+    "4": [
+      "csharp_namespace:5418141508afe287",
+      "csharp_namespace:997cd5dc453dd8f2",
+      "plugins_pc_commands_references_vfx_scripts_cameraframes",
+      "plugins_pc_commands_skills_qcanim_scripts_captureclipframes",
+      "system",
+      "system_globalization",
+      "system_io",
+      "system_linq",
+      "unityeditor_scenemanagement",
+      "unityengine",
+      "unityengine_rendering"
+    ],
+    "5": [
+      "plugins_pc_commands_skills_creative_video_verify_agents_openai",
+      "plugins_pc_commands_skills_creative_video_verify_agents_openai_interface",
+      "plugins_pc_commands_skills_creative_video_verify_agents_openai_interface_default_prompt",
+      "plugins_pc_commands_skills_creative_video_verify_agents_openai_interface_display_name",
+      "plugins_pc_commands_skills_creative_video_verify_agents_openai_interface_short_description"
+    ]
+  },
+  "cohesion": {
+    "0": 0.2222222222222222,
+    "1": 0.20833333333333334,
+    "2": 0.15833333333333333,
+    "3": 0.15384615384615385,
+    "4": 0.2727272727272727,
+    "5": 0.4
+  },
+  "gods": [
+    {
+      "id": "plugins_pc_commands_references_vfx_scripts_cameraframes_pccommands_vfxpreview_cameraframes",
+      "label": "CameraFrames",
+      "degree": 8
+    },
+    {
+      "id": "plugins_pc_commands_references_vfx_vfx_particle_texture_scripts_frames_main",
+      "label": "main()",
+      "degree": 5
+    },
+    {
+      "id": "plugins_pc_commands_skills_animal_art_scripts_validate_art_check_asset",
+      "label": "check_asset()",
+      "degree": 5
+    },
+    {
+      "id": "plugins_pc_commands_skills_animal_art_scripts_validate_art_load_manifest",
+      "label": "load_manifest()",
+      "degree": 5
+    },
+    {
+      "id": "plugins_pc_commands_skills_animal_art_scripts_validate_art_main",
+      "label": "main()",
+      "degree": 5
+    },
+    {
+      "id": "plugins_pc_commands_skills_animal_art_scripts_resize_mini_asset_resize_premultiplied",
+      "label": "resize_premultiplied()",
+      "degree": 4
+    },
+    {
+      "id": "plugins_pc_commands_references_vfx_scripts_radial_mesh_main",
+      "label": "main()",
+      "degree": 4
+    },
+    {
+      "id": "plugins_pc_commands_skills_creative_video_verify_agents_openai_interface",
+      "label": "interface",
+      "degree": 4
+    },
+    {
+      "id": "plugins_pc_commands_references_vfx_scripts_radial_mesh_write_mesh",
+      "label": "write_mesh()",
+      "degree": 3
+    },
+    {
+      "id": "plugins_pc_commands_references_vfx_vfx_particle_texture_scripts_frames_review_sheet",
+      "label": "review_sheet()",
+      "degree": 3
+    }
+  ],
+  "surprises": [
+    {
+      "source": "main()",
+      "target": "argparse",
+      "source_files": [
+        "plugins/pc-commands/skills/animal-art/scripts/resize_mini_asset.py",
+        ""
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "note": "Bridges community 1 → community 0"
+    }
+  ],
+  "questions": [
+    {
+      "type": "bridge_node",
+      "question": "Why does `CameraFrames` connect `Community 3` to `Community 4`?",
+      "why": "High betweenness centrality (0.044) - this node is a cross-community bridge."
+    },
+    {
+      "type": "isolated_nodes",
+      "question": "What connects `Count` to the rest of the system?",
+      "why": "1 weakly-connected nodes found - possible missing edges."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `CaptureClipFrames` connect `Community 3` to `Community 4`?",
+      "why": "High betweenness centrality (0.013) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `main()` connect `Community 1` to `Community 0`?",
+      "why": "High betweenness centrality (0.012) - this node is a cross-community bridge."
+    }
+  ]
+}

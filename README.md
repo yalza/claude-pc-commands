@@ -24,6 +24,24 @@ plugins/pc-commands/
 └── scripts/pc-metrics.cjs                    ← report timing and first-review outcomes
 ```
 
+## Graphify context and quality loop
+
+Graphify is installed globally for Claude, Codex, and Agent Skills. This
+workspace also contains the project-scoped Codex skill, its pre-tool hook, and
+an initial code-only graph in `graphify-out/`.
+
+Use the graph before investigating unfamiliar or shared code. Run a focused
+query such as `graphify callers NAME`, `graphify chain FROM TO`, or
+`graphify tests NAME`, then read the source locations it identifies. After a
+code change, run the smallest relevant checks and refresh the graph with
+`graphify update . --history`. Finish by checking the diff, test output, and
+the affected graph path together.
+
+For a new project, install the project guidance with
+`graphify install --project --platform codex`, then build a local deterministic
+map with `graphify extract . --code-only --no-viz`. API-backed semantic
+extraction stays opt-in.
+
 ---
 
 ## Step 1 — Publish the marketplace (one-time)
