@@ -30,3 +30,11 @@ Rules:
 - Sau khi các nhánh hoàn thành, mỗi bên kiểm tra chéo diff, hợp đồng API, callers/callees, tests, regression và yêu cầu phi chức năng của bên kia. Review phải dựa trên diff và bằng chứng kiểm thử hiện hành.
 - Điều phối viên hợp nhất kết quả theo ownership, giải quyết bất đồng bằng tiêu chí chấp nhận và bằng chứng, rồi chạy lại các kiểm tra bị ảnh hưởng. Khi có xung đột, dừng phần ghi chồng lấn, giữ lại thay đổi đã có bằng chứng tốt hơn, tích hợp thủ công và kiểm tra lại.
 - Sau khi hợp nhất, cập nhật Graphify một lần theo quy trình dự án và xác nhận diff, test output và quan hệ trong graph thống nhất. Báo rõ mọi giả định, bất đồng hoặc rủi ro còn lại.
+
+## Multi-worktree task pool
+
+- Với task lớn, tạo task pool trước khi dispatch. Mỗi item ghi `task_id`, `owner`, `worktree`, `branch`, `base_commit`, `claimed_paths`, `depends_on`, `priority`, `resource_class`, `acceptance` và `barrier`.
+- Có thể chạy nhiều lane Codex và nhiều lane Claude cùng lúc. Mỗi lane dùng worktree và branch riêng, chỉ ghi các path đã claim. Main checkout, Unity MCP, artifact dùng chung và build process vẫn giữ một writer.
+- Phân bổ lane theo round-robin hoặc lane ít tải nhất, cân bằng giữa Codex và Claude. Giới hạn số lane theo CPU, RAM, Unity license, quota và build slot. Khi tài nguyên dùng chung bão hòa, xếp lane vào queue thay vì chạy thêm rồi làm chậm toàn bộ pool.
+- Khi một lane hoàn tất, owner còn lại kiểm tra diff, artifact, test, regression và tiêu chí theo ma trận cross-check hai chiều. Ghi `cross_check_by`, `review_status` và `conflict_status`. Lane chưa được bên kia kiểm tra giữ `awaiting_cross_check`.
+- Integrator hợp nhất theo thứ tự dependency trong integration worktree sạch, xử lý conflict thủ công rồi chạy final checks. Lane fail hoặc timeout chỉ khóa scope liên quan. Lane độc lập tiếp tục, retry dùng đúng worktree và path lock của lane đó.

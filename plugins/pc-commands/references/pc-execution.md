@@ -18,6 +18,13 @@ Chọn **một tiêu chí đã có** mà hiểu sai sẽ tốn công sửa nhấ
 - Khi một lane hoàn tất, lane kia nhận diff và artifact của lane đó để kiểm tra chéo. Đối chiếu tiêu chí, callers/callees, hợp đồng API, test, regression và yêu cầu phi chức năng. Nếu lane kia chưa thể kiểm phần phụ thuộc, ghi `awaiting_cross_check` thay vì pass.
 - Điều phối viên tích hợp các worktree theo ownership, xử lý conflict bằng bằng chứng và chạy lại kiểm tra trên bản đã hợp nhất. Chỉ `accepted` sau khi cross-check và kiểm tra cuối hoàn tất.
 
+## Task pool nhiều worktree
+
+- Với task có nhiều item, tạo pool gồm nhiều lane Codex và Claude sau khi scope được duyệt. Gán `task_id`, `owner`, `worktree`, `branch`, `base_commit`, `claimed_paths`, `depends_on`, `priority`, `resource_class` và `barrier` cho từng lane.
+- Scheduler phân bổ lane theo round-robin hoặc lane ít tải nhất. Giới hạn concurrency theo CPU, RAM, Unity license, quota và build slot. Lane bị giới hạn tài nguyên được xếp queue, còn lane độc lập vẫn tiếp tục.
+- Mỗi lane chỉ ghi path đã claim trong worktree riêng. Main checkout, Unity MCP, artifact dùng chung và build process vẫn dùng một writer. Không dùng cùng worktree cho hai lane write.
+- Sau khi lane hoàn tất, owner còn lại kiểm tra chéo diff, artifact, test và regression. Integrator merge theo dependency order trong integration worktree sạch, resolve conflict rồi chạy final checks. Chỉ `accepted` sau khi mọi barrier và cross-check bắt buộc đạt.
+
 ## Quyết định sau khi nhận kết quả
 
 Claude đối chiếu diff và từng tiêu chí trên bản hiện hành. Đối với Unity có sửa script, chờ compile xong rồi kiểm console, wiring và hành vi ở project đích. Đối với UI/VFX, xem sản phẩm render thực. Dùng lại bằng chứng còn đúng workspace, nội dung và môi trường. Mỗi item giữ trạng thái thực thi (`done_verified`, `done_unverified`, `partial`, `failed`, `blocked`) riêng với `review_status`. Khi có lane song song, ghi thêm `cross_check_by` và `conflict_status`. Báo ai thực hiện, đã kiểm gì và phần còn thiếu.

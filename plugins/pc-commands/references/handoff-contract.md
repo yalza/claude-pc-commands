@@ -18,9 +18,12 @@
 
 ## Phối hợp song song giữa Codex và Claude
 
-- Khi task có nhiều item độc lập, Claude lập `parallel_group` và dispatch các lane cùng lúc. Mỗi lane phải có `owner`, `item_id`, file hoặc vùng được sở hữu, workspace/worktree, `depends_on` và `barrier` cần đạt trước khi tích hợp. Không để hai lane ghi cùng file, artifact, project hoặc tiến trình build.
+- Khi task có nhiều item độc lập, Claude lập `parallel_group` và task pool rồi dispatch các lane cùng lúc. Mỗi lane phải có `owner`, `item_id`, `worktree`, `branch`, `base_commit`, `claimed_paths`, `depends_on`, `priority`, `resource_class` và `barrier` cần đạt trước khi tích hợp. Có thể có nhiều lane Codex và nhiều lane Claude trong cùng pool.
+- Scheduler phân bổ lane theo round-robin hoặc lane ít tải nhất, giữ cân bằng giữa Codex và Claude. Giới hạn pool theo CPU, RAM, Unity license, quota và build slot. Khi tài nguyên dùng chung bão hòa, xếp lane vào queue và không khởi chạy thêm mutation.
+- Mỗi lane dùng worktree và branch riêng, chỉ ghi path đã claim. Không để hai lane ghi cùng file, artifact, project hoặc tiến trình build. Main checkout và Unity MCP giữ một writer.
 - Claude có thể làm write phần được phân quyền ở worktree riêng, hoặc chạy read-only review, phân tích caller/callee, chuẩn bị test và fixture trong lúc Codex đang triển khai. Review phụ thuộc trên workspace mutable chỉ bắt đầu sau barrier xác nhận writer đã kết thúc và attempt hiện hành khớp artifact.
-- Mỗi lane trả checkpoint ngắn và `RESULT` riêng với changed_files, checks, assumptions, remaining và attempt ID. Claude tổng hợp sau khi mọi lane thuộc barrier đã trả kết quả, đối chiếu chéo diff và bằng chứng rồi mới tích hợp. Không dùng polling hoặc heartbeat để giả lập tiến độ. Khi runtime cung cấp mốc thời gian, ghi `started_at`, `finished_at` và `barrier_wait` để theo dõi critical path.
+- Mỗi lane trả checkpoint ngắn và `RESULT` riêng với changed_files, checks, assumptions, remaining và attempt ID. Owner còn lại kiểm tra chéo diff, artifact và test theo ma trận cross-check hai chiều. Lane chưa được kiểm tra giữ `awaiting_cross_check`. Claude tổng hợp sau khi mọi lane thuộc barrier đã trả kết quả, đối chiếu chéo diff và bằng chứng rồi mới tích hợp. Không dùng polling hoặc heartbeat để giả lập tiến độ. Khi runtime cung cấp mốc thời gian, ghi `started_at`, `finished_at` và `barrier_wait` để theo dõi critical path.
+- Integrator hợp nhất theo thứ tự dependency trong integration worktree sạch, xử lý conflict thủ công và chạy final checks trước `accepted`. Lane fail hoặc timeout chỉ khóa scope liên quan. Lane độc lập tiếp tục, retry dùng đúng worktree và path lock của lane đó.
 
 ## Tiêu chí và bằng chứng
 
@@ -56,7 +59,8 @@ Không gửi placeholder. Có thể dùng Markdown thay JSON; không cần thêm
 ```text
 REQUEST
 task_id / plan_version / attempt_id / workspace / baseline
-parallel_group / parallel_status / owner / claimed_paths / base_commit / cross_check_by
+parallel_group / lane_id / parallel_status / owner / worktree / branch / claimed_paths / base_commit / cross_check_by
+priority / resource_class / barrier
 started_at / finished_at / barrier_wait (khi runtime cung cấp)
 goal / in_scope / out_of_scope / constraints / assumptions
 item_id / depends_on / acceptance[criterion_id, expected, check]

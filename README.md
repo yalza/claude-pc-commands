@@ -1,6 +1,6 @@
 # pc-tools — marketplace for the `/pc` + `/pcq` + `/pcdesgin` + `/pcset` commands
 
-A Claude Code marketplace hosting the **`pc-commands`** plugin: slash commands that let Claude team up with **Codex** (OpenAI). Claude and Codex split independent work into owned lanes, run them in parallel when safe, then cross-check and integrate the results. Codex and Claude still verify the delivered work against the agreed criteria.
+A Claude Code marketplace hosting the **`pc-commands`** plugin: slash commands that let Claude team up with **Codex** (OpenAI). Claude and Codex split independent work into a balanced task pool, run multiple owned lanes in parallel when safe, then cross-check and integrate the results. Codex and Claude still verify the delivered work against the agreed criteria.
 
 - **`/pc-commands:qcanim <brief>`** creates, edits or records Unity 2D and 3D animation. The workflow checks the rendered motion against your description or reference at specific frames. [Animation workflow](plugins/pc-commands/skills/qcanim/SKILL.md)
 - **`/qcvfx <brief>`** builds and reviews Unity effects for UI, particles, beams, meshes, shaders and GPU VFX. A small change uses `/pcq`; a complex effect or commercial review uses `/pc`. [VFX workflow](plugins/pc-commands/references/vfx/workflow.md)
@@ -11,7 +11,7 @@ A Claude Code marketplace hosting the **`pc-commands`** plugin: slash commands t
 - **`/pcdesgin [UI request or demo]`** — use the demo from `/desgin` (or an explicit reference): Claude measures and prepares the review while Codex implements, then Claude visually reviews and Codex fixes until the UI matches. No default ten-retry cap; real access/tool/quota blockers pause with saved progress.
 - **`/pcset [model] [effort]`** — set the model + reasoning effort that `/pc`, `/pcq`, and `/pcdesgin` hand to Codex. Persists across sessions.
 
-The marketplace also lists **`task-grid`**: `/grid 2x3` opens parallel tasks in one Windows Terminal window, split as a grid of any size, each in its own git worktree running `claude`. See [task-grid](#task-grid) below.
+The marketplace also lists **`task-grid`**: `/grid 2x3` opens a pool of parallel tasks in one Windows Terminal window, split as a grid of any size, each in its own git worktree. The pool can be assigned to multiple Claude and Codex lanes when the runtime launchers are available. See [task-grid](#task-grid) below.
 
 ## Layout
 ```
@@ -167,13 +167,13 @@ It shares `/pcset` configuration and saves progress under `~/.claude/pc-handoffs
 
 ## How `/pc` and `/pcq` verify a change
 
-Both commands use one scope approval, then dispatch independent approved lanes concurrently when ownership and workspaces are isolated. `/pc` has Codex review the plan read-only before approval. `/pcq` goes directly from a short plan to approval. Both use the saved model/effort snapshot.
+Both commands use one scope approval, then create a balanced task pool and dispatch independent approved lanes concurrently when ownership and workspaces are isolated. `/pc` has Codex review the plan read-only before approval. `/pcq` goes directly from a short plan to approval. Both use the saved model/effort snapshot.
 
 1. Choose the acceptance case that would cost the most to get wrong. Define the real entry point, input, expected result and evidence. For a small task the existing acceptance check can serve as the first case.
 2. Inside the **first approved execution**, each write lane exercises its assigned acceptance case as soon as the item can run and keeps the first inspectable result. Claude can prepare independent verification and required checks while Codex writes.
 3. After the lanes finish, each side reviews the other lane's diff, behavior and evidence. A missing recording or stale test log calls for focused verification on the matching version. A confirmed product defect calls for a consolidated fix. The task is accepted only after cross-check, integration and current evidence for every required criterion.
 
-The [execution guide](plugins/pc-commands/references/pc-execution.md) and [handoff contract](plugins/pc-commands/references/handoff-contract.md) describe the normal path. Claude reads the [recovery guide](plugins/pc-commands/references/pc-recovery.md) when resuming a task, handling an execution error or dispatching a fix. One writer owns each workspace, project, artifact and build process at a time. Separate worktrees can run independent lanes in parallel. A timeout with unknown termination blocks another writer on the same scope. `/pcdesgin` keeps its compact/staged visual review and its own retry policy.
+The [execution guide](plugins/pc-commands/references/pc-execution.md) and [handoff contract](plugins/pc-commands/references/handoff-contract.md) describe the normal path. Claude reads the [recovery guide](plugins/pc-commands/references/pc-recovery.md) when resuming a task, handling an execution error or dispatching a fix. One writer owns each workspace, project, artifact and build process at a time. Separate worktrees can host multiple Codex and Claude lanes in parallel. A timeout with unknown termination blocks another writer on the same scope. `/pcdesgin` keeps its compact/staged visual review and its own retry policy.
 
 ### Compare two versions of the workflow
 
@@ -188,7 +188,7 @@ The [read-only report](plugins/pc-commands/scripts/pc-metrics.cjs) summarizes ea
 New `/pc` and `/pcq` task records carry `pc_metrics` with `approved_at`, `first_evidence_at`, `first_review_status` and `accepted_at`. A missing timestamp is `null`. Time to first evidence comes from the check or artifact itself, and may precede the executor's final response. These are elapsed workflow times. The CLI's prompt-size estimate is a separate measurement.
 
 ## Updating later
-Current version: **0.4.22**.
+Current version: **0.4.23**.
 
 Edit a command → bump `version` in **all three fields** → `git push`. On other machines run `/plugin marketplace update pc-tools` (then `/reload-plugins`) to pull the new version.
 
@@ -201,7 +201,7 @@ The three `version` fields to keep in sync:
 
 Source: [yalza/TaskGrid](https://github.com/yalza/TaskGrid). **Windows only** (needs Windows Terminal, `wt.exe`).
 
-Run several tasks in parallel without them overwriting each other's files: each task gets its own git worktree + branch, and all of them open in **one** Windows Terminal window, split as a grid, each pane already running `claude`.
+Run several tasks in parallel without them overwriting each other's files. Each task gets its own git worktree and branch, and all of them open in **one** Windows Terminal window, split as a grid. A task pool can assign lanes to Claude or Codex, while each pane keeps one owner and one claimed scope.
 
 ### Install
 ```
@@ -216,7 +216,7 @@ Open Claude Code in the repo you work on, then:
 ```
 /grid 2x3
 ```
-That opens a new, maximized window split into 2 rows × 3 columns: 6 panes `t1`…`t6`, each in its own worktree and branch, each running `claude`. (`/grid` is the short name; if another plugin also has a `grid` skill, use `/task-grid:grid`.)
+That opens a new, maximized window split into 2 rows × 3 columns: 6 panes `t1`…`t6`, each in its own worktree and branch. Use the default Claude launcher, or use separate grid invocations when Codex and Claude need different launchers in the same pool. (`/grid` is the short name; if another plugin also has a `grid` skill, use `/task-grid:grid`.)
 
 | Command | Result |
 | --- | --- |
@@ -237,6 +237,10 @@ That opens a new, maximized window split into 2 rows × 3 columns: 6 panes `t1`�
 | `-Repo <path>` | target repo (default: current directory) |
 
 Panes fill in reading order: left to right, then top to bottom. `<repo>-worktrees` is a folder next to your repo, e.g. `E:\Work\MyGame-worktrees\` for `E:\Work\MyGame`.
+
+### Mixed Codex-Claude task pool
+
+Create one work item per claimed path and record its owner, worktree, branch, base commit, dependency and acceptance criteria. Assign multiple Codex lanes and multiple Claude lanes by round-robin or current load, then cap the pool by CPU, RAM, Unity license, quota and build slots. When launchers differ, use separate grid invocations or a launcher that dispatches the selected runtime per pane. Each completed lane is reviewed by the opposite owner before merge. Integrate in dependency order inside a clean worktree and run final checks after all required cross-checks pass.
 
 - **Resume:** run the same command again (same names, including `t1`, `t2`, …) → existing worktrees/branches are reused, nothing is recreated.
 - **Safe branches:** new branches are created `--no-track`, so `git pull`/`git push` in a pane never touches `main`.
