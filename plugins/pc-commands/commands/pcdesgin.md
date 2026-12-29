@@ -1,5 +1,5 @@
 ---
-description: Giao UI từ /desgin cho Codex → Claude so với demo → yêu cầu Codex sửa liên tục đến khi khớp.
+description: Giao UI từ /desgin cho Codex → Claude chuẩn bị kiểm tra song song → review demo sau barrier → yêu cầu Codex sửa đến khi khớp.
 argument-hint: "[--model <id|default>] [--effort <value|default>] [yêu cầu UI, đường dẫn/link demo hoặc tiếp tục kết quả /desgin]"
 ---
 
@@ -32,7 +32,7 @@ Trước khi lấy demo, parse cấu hình theo `../references/codex-settings.md
 **Cấu hình Codex:** đọc và áp dụng `../references/codex-settings.md` (tính từ thư mục command) trước khi xử lý task. Resolve option đầu lệnh và cấu hình đã lưu, rồi giữ snapshot cho mọi handoff/retry/tiếp tục. `/pcset` đặt mặc định cho task mới; `--model`/`--effort` chỉ áp dụng task này.
 - Claude tạo và cập nhật `~/.claude/pc-handoffs/<task_id>.json`, ngoài repo, với `workflow: "pcdesgin"`, task_id an toàn và duy nhất, workspace, branch, phạm vi, demo tham chiếu, tiêu chí, round, status, owner, session/job/PID nếu có, trạng thái lượt chạy, các sai lệch còn lại và lịch sử ngắn kèm đường dẫn bằng chứng. Chỉ Claude ghi bản ghi; không lưu secret/log dài. Nếu không lưu được, báo rõ và giữ trạng thái trong hội thoại.
 - Tiếp tục phiên cũ thì đọc bản ghi và đối chiếu workspace/trạng thái thực tế; giữ số vòng và sai lệch đang mở. Không áp dụng giới hạn 10 retry hay tự chuyển sang Claude sửa của `/pc` và `/pcq`. Không sửa bộ đếm của task thuộc các workflow đó.
-- Chỉ một executor ghi tại một thời điểm. Claude đợi Codex kết thúc trước khi chạy UI, review hoặc giao sửa tiếp. Timeout không chứng minh đã dừng: kiểm tra đúng session/job, chờ hoặc dừng đúng lượt rồi xác nhận kết thúc. Nếu không xác nhận được, ghi blocked; không chạy chồng hay giết tiến trình không rõ nguồn gốc.
+- Chỉ một writer được ghi trên cùng UI workspace, Unity project, asset hoặc build process tại một thời điểm. Trong lúc Codex write, Claude không chờ rảnh. Claude có thể đồng thời đo demo, kiểm tra asset/font, chuẩn bị fixture và checklist, phân tích tĩnh hoặc review read-only trên snapshot/worktree riêng. Claude chỉ mở UI mutable để nghiệm thu phụ thuộc sau barrier xác nhận Codex đã kết thúc và artifact đúng attempt. Timeout không chứng minh đã dừng: kiểm tra đúng session/job, chờ hoặc dừng đúng lượt rồi xác nhận kết thúc. Nếu không xác nhận được, ghi blocked; không chạy chồng hoặc giết tiến trình không rõ nguồn gốc.
 
 ## Hợp đồng hiểu yêu cầu và nghiệm thu
 
@@ -56,14 +56,14 @@ Mỗi handoff write phải kèm khối **Chỉ dẫn thực thi phải chuyển 
 - **Một gói thực thi có thể hoàn tất:** ghi rõ đầu ra cần đạt, điểm bắt đầu (file/symbol), ràng buộc và lệnh kiểm; Codex triển khai rồi tự sửa lỗi build/test trong phạm vi cùng lượt trước khi bàn giao. Không trả sớm chỉ để hỏi tiếp tục cho việc đã được duyệt; không thêm lượt xác nhận riêng cho task rõ. Vẫn báo blocked ngay khi thiếu quyền, nguồn hoặc quyết định thật sự; không tự lặp vô hạn hay mở vòng Agent con. UI staged giữ các mốc review đã chọn.
 - **Tái dùng dữ liệu theo nội dung:** giữ code map, kết quả khám phá và lệnh kiểm trong bản ghi task; chỉ đọc lại phần đã đổi hoặc còn nghi vấn. HEAD không đủ kiểm tra độ mới khi có thay đổi chưa commit: đối chiếu diff/nội dung liên quan. Khi retry, gửi bản tóm tắt tự đủ của yêu cầu hiện hành và phần thay đổi/lỗi mới; không gửi lại toàn bộ log và lịch sử. Không tạo cache dùng chung giữa các task hoặc tin kết quả cũ khi môi trường đã đổi.
 - **Kiểm tra theo phạm vi một lần có bằng chứng:** Codex chạy kiểm tra hẹp liên quan trước, rồi kiểm tra bắt buộc của repo; gom chỉnh sửa liên quan trước build tốn thời gian. Claude đọc diff và đối chiếu tiêu chí, dùng lại log kiểm tra hợp lệ theo hợp đồng; chỉ chạy lại khi có lý do cụ thể (thay đổi mới, thiếu bằng chứng, mâu thuẫn, rủi ro hoặc quy định repo). Không chạy hai build trên cùng workspace đồng thời; review UI thực tế vẫn bắt buộc.
-- **Không theo dõi Codex:** giao một lượt thực thi và chờ chính kết quả trả về. Không polling status/job, không heartbeat, không gọi handoff mới để hỏi tiến độ và không lưu `progress`, `job_id` hoặc `last_checked_at` chỉ để theo dõi.
+- **Không theo dõi Codex:** giao các lượt độc lập cùng lúc khi có thể và nhận kết quả cuối của từng lượt. Không polling status/job, không heartbeat, không gọi handoff mới để hỏi tiến độ và không lưu `progress`, `job_id` hoặc `last_checked_at` chỉ để theo dõi. Chỉ chờ ở barrier cần cho tích hợp hoặc review phụ thuộc.
 - **Đo để tìm chỗ chậm:** Claude lưu mốc bắt đầu/kết thúc từng phase và số handoff/retry khi quan sát được. Phân biệt khảo sát, review plan, chờ user, khoảng từ dispatch đến kết quả, và Claude verify; khoảng dispatch không mặc nhiên là thời gian model suy luận. Nếu runtime không tách queue/execution thì ghi chưa biết, không đoán. Báo cuối ngắn phần chiếm thời gian nhiều nhất khi có dữ liệu; không thêm tool call chỉ để lấy đồng hồ sau mỗi thao tác nhỏ. Không hứa tốc độ tăng trước khi có phép so sánh tương đương.
 
 ## Điều phối job, tránh chờ và retry thừa
 
-Không đọc `live-progress.md` và không tự động hiển thị tiến độ. Sau khi giao Codex, chờ kết quả; chỉ xử lý output cuối cùng hoặc lỗi/timeout. Không gọi status/result để theo dõi.
+Không đọc `live-progress.md` và không tự động hiển thị tiến độ. Sau khi giao Codex, Claude tiếp tục các nhánh độc lập, read-only review hoặc chuẩn bị kiểm thử trong phạm vi được phép. Chỉ xử lý output cuối cùng hoặc lỗi/timeout tại barrier cần thiết. Không gọi status/result để theo dõi.
 - **Preflight một lần mỗi task:** trước handoff đầu, xác nhận plugin/runtime đã cài, workspace, trạng thái Git và lệnh kiểm tra liên quan; đọc hướng dẫn runtime để xác định cách gọi và kết quả. Không tự cài hoặc cập nhật dependency. Giữ kết quả trong bản ghi; chỉ kiểm lại phần thay đổi hoặc đang lỗi. Kiểm tra đúng workspace và Unity project trước mutation vẫn bắt buộc mỗi lượt.
-- **Chờ kết quả trực tiếp:** dùng một lượt gọi Codex và nhận output cuối. Không yêu cầu chạy nền, không phân biệt hay lưu Agent task ID/runtime job ID để polling.
+- **Chờ kết quả trực tiếp:** dùng các lượt gọi độc lập và nhận output cuối của từng lượt. Không yêu cầu chạy nền chỉ để theo dõi, không phân biệt hay lưu Agent task ID/runtime job ID để polling. Có thể dispatch song song khi ownership và workspace đã tách rõ.
 - **Xử lý timeout/output rỗng:** coi là lượt không có kết quả; chỉ retry khi có bằng chứng lượt trước đã trả lỗi hoặc đã kết thúc theo cơ chế gọi. Không tra status Codex.
 
 

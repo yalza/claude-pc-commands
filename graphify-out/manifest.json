@@ -1,10 +1,9 @@
 {
   ".claude-plugin/marketplace.json": {
-    "mtime": 1798016328.3102562,
-    "seen": 1798426511.4109218,
-    "ast_hash": "067a661e973d4a51ec3952a914e69c8e",
-    "semantic_hash": "067a661e973d4a51ec3952a914e69c8e",
-    "ast_empty": true
+    "mtime": 1798538590.8634505,
+    "seen": 1798538607.987163,
+    "ast_hash": "8d5175603081871cfc8f8e967d25c8a8",
+    "semantic_hash": ""
   },
   ".codex/hooks.json": {
     "mtime": 1798425886.5973375,
@@ -14,11 +13,10 @@
     "ast_empty": true
   },
   "plugins/pc-commands/.claude-plugin/plugin.json": {
-    "mtime": 1798016328.3102562,
-    "seen": 1798426511.4109218,
-    "ast_hash": "1c8999893602568243139ec42c7756f2",
-    "semantic_hash": "1c8999893602568243139ec42c7756f2",
-    "ast_empty": true
+    "mtime": 1798538590.875854,
+    "seen": 1798538607.987163,
+    "ast_hash": "e017c93c306c7a5a35c2600f0b61fa91",
+    "semantic_hash": ""
   },
   "plugins/pc-commands/references/vfx/scripts/CameraFrames.cs": {
     "mtime": 1796352453.675302,
@@ -95,15 +93,15 @@
     "semantic_hash": "1395fba11128d306dda03be7a1b6f337"
   },
   "AGENTS.md": {
-    "mtime": 1798426498.710853,
-    "seen": 1798426554.478413,
-    "ast_hash": "1b792af729469e99bf96f778a3de8016",
+    "mtime": 1798538233.817635,
+    "seen": 1798538257.5106819,
+    "ast_hash": "6f7f1807eb117db02b1f7ee8ca017de9",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1798426623.0509253,
-    "seen": 1798426866.036911,
-    "ast_hash": "5047b529285ce44e74ba3fc29ba368bc",
+    "mtime": 1798538590.854507,
+    "seen": 1798538607.987163,
+    "ast_hash": "94b4b58fc3a21da8c4e33ef9f80eddae",
     "semantic_hash": ""
   },
   "plugins/pc-commands/commands/animal-art.md": {
@@ -119,21 +117,21 @@
     "semantic_hash": ""
   },
   "plugins/pc-commands/commands/pc.md": {
-    "mtime": 1796354943.4157434,
-    "seen": 1798426554.478413,
-    "ast_hash": "31ede43342115be2d3809e33fa80d220",
+    "mtime": 1798538064.9927702,
+    "seen": 1798538170.0710735,
+    "ast_hash": "fb4cfc3f22121679deb3bfcdd6e0a4b7",
     "semantic_hash": ""
   },
   "plugins/pc-commands/commands/pcdesgin.md": {
-    "mtime": 1793268426.594563,
-    "seen": 1798426554.478413,
-    "ast_hash": "a96afaeb3b75a513718df48820307e91",
+    "mtime": 1798537986.7768443,
+    "seen": 1798538170.0710735,
+    "ast_hash": "ab63db67d9c29e0faf51482a00a250e1",
     "semantic_hash": ""
   },
   "plugins/pc-commands/commands/pcq.md": {
-    "mtime": 1796354943.417331,
-    "seen": 1798426554.478413,
-    "ast_hash": "453ae57e8ecb1adeed52f60b3c21790e",
+    "mtime": 1798538064.9927702,
+    "seen": 1798538170.0710735,
+    "ast_hash": "bb3eab05f45adb7d26020539a7d27f67",
     "semantic_hash": ""
   },
   "plugins/pc-commands/commands/pcset.md": {
@@ -167,27 +165,27 @@
     "semantic_hash": ""
   },
   "plugins/pc-commands/references/handoff-contract.md": {
-    "mtime": 1796354943.418788,
-    "seen": 1798426554.478413,
-    "ast_hash": "3fae348c24ae2de85769f45353eebb7b",
+    "mtime": 1798538287.2021222,
+    "seen": 1798538342.5629961,
+    "ast_hash": "cda87177be02fb89d4ad212a5fd17aa1",
     "semantic_hash": ""
   },
   "plugins/pc-commands/references/live-progress.md": {
-    "mtime": 1793154109.854924,
-    "seen": 1798426554.478413,
-    "ast_hash": "df411654ec4d1942316d7a5883b767f5",
+    "mtime": 1798537800.4326336,
+    "seen": 1798537964.7902422,
+    "ast_hash": "6312c7e685f16987bf3dc56894174245",
     "semantic_hash": ""
   },
   "plugins/pc-commands/references/pc-execution.md": {
-    "mtime": 1796355344.2231634,
-    "seen": 1798426554.478413,
-    "ast_hash": "0706c8eb7739c5291f1732d35519a43f",
+    "mtime": 1798538105.4161675,
+    "seen": 1798538170.0710735,
+    "ast_hash": "b95d3db8bf557a3d5541abe2fe91e0e6",
     "semantic_hash": ""
   },
   "plugins/pc-commands/references/pc-recovery.md": {
-    "mtime": 1796354680.6213548,
-    "seen": 1798426554.478413,
-    "ast_hash": "5a17f7e0443a8696da3f76f6c7b14522",
+    "mtime": 1798538159.0496745,
+    "seen": 1798538170.0710735,
+    "ast_hash": "5dc7afeab3f03ab51ce38405449d8f74",
     "semantic_hash": ""
   },
   "plugins/pc-commands/references/vfx/capture.md": {

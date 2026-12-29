@@ -19,3 +19,14 @@ Rules:
 - After a change, run the smallest relevant tests or checks, then run `graphify update . --history` and query the affected path again.
 - Accept work only when the diff, test output, and graph relationships agree. Treat missing or stale graph data as a reason to update the graph, not as evidence that a relationship does not exist.
 - Keep API-backed semantic extraction opt-in. Use `--code-only` for normal code work so speed and privacy stay predictable.
+
+## Parallel Codex-Claude workflow
+
+- Khi task có từ hai nhánh độc lập, điều phối viên phải chia phạm vi ngay từ đầu và khởi chạy Codex cùng Claude song song. Ghi rõ mục tiêu, file hoặc vùng được sở hữu, phụ thuộc, tiêu chí hoàn tất và đầu ra cần bàn giao cho từng nhánh.
+- Ưu tiên worktree hoặc branch riêng cho mỗi nhánh. Nếu dùng chung workspace, mỗi nhánh chỉ được ghi các file hoặc vùng đã nhận quyền sở hữu. Không để hai nhánh cùng sửa một file, cùng artifact hoặc cùng tiến trình build. Phần giao nhau phải có một người tích hợp chịu trách nhiệm.
+- Trong lúc Codex triển khai, Claude không ngồi chờ. Claude tiếp tục phân tích độc lập, đối chiếu caller/callee và test, chuẩn bị fixture hoặc review checklist, chạy kiểm tra chỉ đọc, hoặc thực hiện phần được phân quyền ở worktree riêng. Nếu không có nhánh ghi an toàn, vẫn chạy các bước đọc và chuẩn bị song song rồi chờ đúng điểm phụ thuộc.
+- Mỗi nhánh gửi checkpoint ngắn và kết quả cuối gồm thay đổi, file đã chạm, lệnh kiểm, kết quả, giả định và vấn đề còn mở. Không dùng polling hoặc heartbeat để thay cho kết quả cuối.
+- Khi runtime cung cấp mốc thời gian, ghi `started_at`, `finished_at` và thời gian chờ barrier của từng lane. Tối ưu theo critical path quan sát được, chỉ so sánh với luồng tuần tự khi có cùng điều kiện và không hứa tăng tốc trước khi đo.
+- Sau khi các nhánh hoàn thành, mỗi bên kiểm tra chéo diff, hợp đồng API, callers/callees, tests, regression và yêu cầu phi chức năng của bên kia. Review phải dựa trên diff và bằng chứng kiểm thử hiện hành.
+- Điều phối viên hợp nhất kết quả theo ownership, giải quyết bất đồng bằng tiêu chí chấp nhận và bằng chứng, rồi chạy lại các kiểm tra bị ảnh hưởng. Khi có xung đột, dừng phần ghi chồng lấn, giữ lại thay đổi đã có bằng chứng tốt hơn, tích hợp thủ công và kiểm tra lại.
+- Sau khi hợp nhất, cập nhật Graphify một lần theo quy trình dự án và xác nhận diff, test output và quan hệ trong graph thống nhất. Báo rõ mọi giả định, bất đồng hoặc rủi ro còn lại.

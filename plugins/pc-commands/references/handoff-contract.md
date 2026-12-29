@@ -6,7 +6,7 @@
 
 - Mỗi handoff có `task_id`, `plan_version`, `attempt_id` duy nhất và `item_id` ổn định. Codex trả lại đúng các ID này. `attempt_id` mới không reset retry; lượt review/read-only không tiêu thụ retry thực thi.
 - Claude giữ yêu cầu hiện hành, các quyết định đã chốt và nguồn tham chiếu trong bản ghi. Ghi rõ `goal`, `in_scope`, `out_of_scope`, `constraints`, `assumptions`; phân biệt yêu cầu user, sự kiện đã kiểm chứng và giả thuyết. Không biến gợi ý của agent thành yêu cầu user.
-- Khi user đổi yêu cầu, Claude cập nhật plan_version và mô tả thay đổi. Nếu lượt cũ đang chạy, chờ hoặc dừng đúng lượt và xác nhận kết thúc trước khi giao bản mới. Kết quả bản cũ chỉ là bằng chứng lịch sử; đối chiếu phần có thể tái dùng với bản mới, không mặc nhiên công nhận hoàn thành và không tự hoàn tác thay đổi.
+- Khi user đổi yêu cầu, Claude cập nhật plan_version và mô tả thay đổi. Các lane không chồng lấn có thể tiếp tục trong lúc plan mới đang được chuẩn bị. Dừng hoặc chờ xác nhận kết thúc chỉ đối với lane cũ chạm cùng file, vùng, workspace hoặc artifact. Kết quả bản cũ chỉ là bằng chứng lịch sử; đối chiếu phần có thể tái dùng với bản mới, không mặc nhiên công nhận hoàn thành và không tự hoàn tác thay đổi.
 - Ghi baseline: workspace, branch/HEAD nếu có Git, danh sách thay đổi sẵn có cần giữ. HEAD không đại diện cho nội dung chưa commit: bằng chứng test phải kèm attempt_id, file/phạm vi đã kiểm và thời điểm sau lần sửa cuối. Phát hiện thay đổi ngoài dự kiến trên phần đang làm thì đối chiếu trước khi sửa tiếp, không reset/ghi đè.
 
 ## Hiểu đúng và tự chủ trong phạm vi
@@ -14,7 +14,13 @@
 - Codex tự đối chiếu mục tiêu, phạm vi và tiêu chí trước khi sửa; ghi ngắn cách hiểu và giả định trong kết quả. Không thêm một lượt gọi chỉ để lặp lại plan đối với task rõ ràng. `/pcdesgin` xác nhận hiểu demo theo chế độ compact/staged đã quy định.
 - Thiếu chi tiết triển khai có thể suy ra từ repo thì tự chọn theo pattern hiện có và ghi quyết định. Thiếu quyết định ảnh hưởng hành vi sản phẩm, dữ liệu, API công khai hoặc phạm vi thì trả `blocked` cho item bị ảnh hưởng với câu hỏi cụ thể và lựa chọn đề xuất; vẫn làm phần độc lập đã được duyệt nếu an toàn.
 - Codex được phản biện plan bằng bằng chứng, không buộc làm theo giả định sai. Báo `conflict: yêu cầu/giả định | bằng chứng | phương án`; Claude đối chiếu nguồn và quyết định trong phạm vi đã duyệt. Chỉ hỏi user khi thiếu quyết định thực sự; không để hai agent tự tranh luận nhiều vòng hay âm thầm mở rộng phạm vi.
-- Nếu phần việc phụ thuộc item chưa đạt, ghi `depends_on` và chờ điều kiện đó; không báo pass bằng dữ liệu giả. Không tự thêm framework, refactor ngoài phạm vi hoặc hạ tiêu chí để đóng task.
+- Nếu phần việc phụ thuộc item chưa đạt, ghi `depends_on` và chỉ cho item phụ thuộc chờ điều kiện đó. Các item độc lập vẫn tiếp tục khi ownership, workspace và artifact đã tách an toàn; không báo pass bằng dữ liệu giả. Không tự thêm framework, refactor ngoài phạm vi hoặc hạ tiêu chí để đóng task.
+
+## Phối hợp song song giữa Codex và Claude
+
+- Khi task có nhiều item độc lập, Claude lập `parallel_group` và dispatch các lane cùng lúc. Mỗi lane phải có `owner`, `item_id`, file hoặc vùng được sở hữu, workspace/worktree, `depends_on` và `barrier` cần đạt trước khi tích hợp. Không để hai lane ghi cùng file, artifact, project hoặc tiến trình build.
+- Claude có thể làm write phần được phân quyền ở worktree riêng, hoặc chạy read-only review, phân tích caller/callee, chuẩn bị test và fixture trong lúc Codex đang triển khai. Review phụ thuộc trên workspace mutable chỉ bắt đầu sau barrier xác nhận writer đã kết thúc và attempt hiện hành khớp artifact.
+- Mỗi lane trả checkpoint ngắn và `RESULT` riêng với changed_files, checks, assumptions, remaining và attempt ID. Claude tổng hợp sau khi mọi lane thuộc barrier đã trả kết quả, đối chiếu chéo diff và bằng chứng rồi mới tích hợp. Không dùng polling hoặc heartbeat để giả lập tiến độ. Khi runtime cung cấp mốc thời gian, ghi `started_at`, `finished_at` và `barrier_wait` để theo dõi critical path.
 
 ## Tiêu chí và bằng chứng
 
@@ -22,7 +28,7 @@ Mỗi item có danh sách `acceptance`: `criterion_id | hành vi mong đợi | c
 
 Codex trả mỗi tiêu chí: `criterion_id | pass/fail/not_run | bằng chứng`. Bằng chứng gồm lệnh/cách kiểm, kết quả thực tế, artifact nếu có và attempt_id. `not_run` phải ghi lý do; không biến thành pass. Test/code do Codex tự viết không tự chứng minh rằng cách hiểu yêu cầu đúng; Claude phải đối chiếu với tiêu chí ban đầu.
 
-Claude lưu riêng `executor_status` và `review_status` (`pending`, `accepted`, `changes_requested`, `blocked`). `done_verified` của Codex chỉ là tự kiểm; `ready_for_review` của UI cũng chưa phải được chấp nhận. Chỉ `accepted` sau khi Claude kiểm chứng tất cả tiêu chí bắt buộc trên bản hiện hành. Đã sửa tiếp phần liên quan thì bằng chứng cũ phải được đánh giá lại. Kiểm tra bắt buộc chưa chạy được thì báo chưa xác minh, không kết luận hoàn tất.
+Claude lưu riêng `executor_status` và `review_status` (`pending`, `accepted`, `changes_requested`, `blocked`). Với task song song, ghi thêm `parallel_status` (`parallel_ready`, `running`, `awaiting_cross_check`, `merged`), `cross_check_by` và `conflict_status`. `done_verified` của Codex chỉ là tự kiểm; `ready_for_review` của UI cũng chưa phải được chấp nhận. Chỉ `accepted` sau khi Claude kiểm chứng tất cả tiêu chí bắt buộc trên bản hiện hành. Đã sửa tiếp phần liên quan thì bằng chứng cũ phải được đánh giá lại. Kiểm tra bắt buộc chưa chạy được thì báo chưa xác minh, không kết luận hoàn tất.
 
 Feedback sửa lỗi phải có `criterion_id`, bước tái hiện, expected, actual, bằng chứng và phạm vi bị ảnh hưởng. Codex kiểm chứng lỗi rồi sửa nguyên nhân; không chỉ sửa cho khớp lời nhận xét. Nếu phản biện feedback thì đưa bằng chứng cùng điều kiện tái hiện. Giữ nguyên ID khi lỗi tái xuất hiện.
 
@@ -50,6 +56,8 @@ Không gửi placeholder. Có thể dùng Markdown thay JSON; không cần thêm
 ```text
 REQUEST
 task_id / plan_version / attempt_id / workspace / baseline
+parallel_group / parallel_status / owner / claimed_paths / base_commit / cross_check_by
+started_at / finished_at / barrier_wait (khi runtime cung cấp)
 goal / in_scope / out_of_scope / constraints / assumptions
 item_id / depends_on / acceptance[criterion_id, expected, check]
 first_check[criterion_id, entry_point, input, expected, evidence] (write đầu của pc, pcq)
@@ -58,6 +66,7 @@ retry_used (pc, pcq) hoặc round + phase (pcdesgin)
 
 RESULT
 task_id / plan_version / attempt_id / item_id
+parallel_status / cross_check_by / conflict_status
 understanding / assumptions_or_conflicts
 executor_status / changed_files
 criteria[criterion_id, pass|fail|not_run, evidence]
