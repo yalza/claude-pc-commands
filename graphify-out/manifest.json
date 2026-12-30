@@ -1,8 +1,8 @@
 {
   ".claude-plugin/marketplace.json": {
-    "mtime": 1798539590.7729485,
-    "seen": 1798539627.8075347,
-    "ast_hash": "49128d8c0c88abd36cd110acc5d6da03",
+    "mtime": 1798621395.5593705,
+    "seen": 1798621439.4332168,
+    "ast_hash": "18994230a44eac6752a7c4e6f30935b2",
     "semantic_hash": ""
   },
   ".codex/hooks.json": {
@@ -13,9 +13,9 @@
     "ast_empty": true
   },
   "plugins/pc-commands/.claude-plugin/plugin.json": {
-    "mtime": 1798539590.7836995,
-    "seen": 1798539627.8075347,
-    "ast_hash": "a0760b5fcfe6c4b43d40e0cf1a5acda6",
+    "mtime": 1798621395.5598876,
+    "seen": 1798621439.4332168,
+    "ast_hash": "a004be5617e5f3c19af5d72723fab137",
     "semantic_hash": ""
   },
   "plugins/pc-commands/references/vfx/scripts/CameraFrames.cs": {
@@ -93,15 +93,15 @@
     "semantic_hash": "1395fba11128d306dda03be7a1b6f337"
   },
   "AGENTS.md": {
-    "mtime": 1798539465.7389624,
-    "seen": 1798539627.8075347,
-    "ast_hash": "259d63e170bfa5d3e6ec6eb5460e8c7b",
+    "mtime": 1798620694.0416358,
+    "seen": 1798621095.1738052,
+    "ast_hash": "2155c963a7f1fa8d5190106cf7329dcd",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1798539603.19884,
-    "seen": 1798539627.8075347,
-    "ast_hash": "d919b12f7e11d06404eecd671717f671",
+    "mtime": 1798621416.336366,
+    "seen": 1798621439.4332168,
+    "ast_hash": "a009b6327d6d3127186abd473e22ad40",
     "semantic_hash": ""
   },
   "plugins/pc-commands/commands/animal-art.md": {
@@ -117,21 +117,21 @@
     "semantic_hash": ""
   },
   "plugins/pc-commands/commands/pc.md": {
-    "mtime": 1798539510.062318,
-    "seen": 1798539627.8075347,
-    "ast_hash": "1ef092062773ee1162286dab137a205b",
+    "mtime": 1798620628.074334,
+    "seen": 1798621095.1738052,
+    "ast_hash": "d10a513728aa68e37cba57aa961767ea",
     "semantic_hash": ""
   },
   "plugins/pc-commands/commands/pcdesgin.md": {
-    "mtime": 1798537986.7768443,
-    "seen": 1798538170.0710735,
-    "ast_hash": "ab63db67d9c29e0faf51482a00a250e1",
+    "mtime": 1798548371.6997497,
+    "seen": 1798594374.0583887,
+    "ast_hash": "03608b67afcf321b8cd820a1ca050c01",
     "semantic_hash": ""
   },
   "plugins/pc-commands/commands/pcq.md": {
-    "mtime": 1798539518.1150882,
-    "seen": 1798539627.8075347,
-    "ast_hash": "30520f242caae34b250dfc82f44f54e5",
+    "mtime": 1798620628.0753446,
+    "seen": 1798621095.1738052,
+    "ast_hash": "1fc3bb2113816483dfc2a2c72e6dbed3",
     "semantic_hash": ""
   },
   "plugins/pc-commands/commands/pcset.md": {
@@ -141,9 +141,9 @@
     "semantic_hash": ""
   },
   "plugins/pc-commands/commands/pcstatus.md": {
-    "mtime": 1793154109.8539243,
-    "seen": 1798426554.478413,
-    "ast_hash": "b6f8819a6cc6e5cb6d9ac19eaa69a5c3",
+    "mtime": 1798621134.7982113,
+    "seen": 1798621288.519679,
+    "ast_hash": "1fc5fd37e1a6cb4254b65b7d87aafcff",
     "semantic_hash": ""
   },
   "plugins/pc-commands/commands/qcset.md": {
@@ -165,27 +165,27 @@
     "semantic_hash": ""
   },
   "plugins/pc-commands/references/handoff-contract.md": {
-    "mtime": 1798539483.627597,
-    "seen": 1798539627.8075347,
-    "ast_hash": "19bbddddc9ed9a361d2fdbf52020c62c",
+    "mtime": 1798620671.1887197,
+    "seen": 1798621095.1748118,
+    "ast_hash": "daa80b6489ec58b67912e122c6f197b8",
     "semantic_hash": ""
   },
   "plugins/pc-commands/references/live-progress.md": {
-    "mtime": 1798539500.4493208,
-    "seen": 1798539627.8075347,
-    "ast_hash": "7e6a77628cf535fb9ed6e510487b5cc8",
+    "mtime": 1798621469.3158636,
+    "seen": 1798621485.0787895,
+    "ast_hash": "24a98ed81158459d52ae62587e362186",
     "semantic_hash": ""
   },
   "plugins/pc-commands/references/pc-execution.md": {
-    "mtime": 1798539492.331059,
-    "seen": 1798539627.8075347,
-    "ast_hash": "5112bf907af64d0b665087a781dae1e8",
+    "mtime": 1798620651.7081964,
+    "seen": 1798621095.1748118,
+    "ast_hash": "f76095ad975408c67b55015bedc70d9e",
     "semantic_hash": ""
   },
   "plugins/pc-commands/references/pc-recovery.md": {
-    "mtime": 1798538159.0496745,
-    "seen": 1798538170.0710735,
-    "ast_hash": "5dc7afeab3f03ab51ce38405449d8f74",
+    "mtime": 1798620661.4129229,
+    "seen": 1798621095.1748118,
+    "ast_hash": "9c6694061994dbf79e948c22e5f94bc4",
     "semantic_hash": ""
   },
   "plugins/pc-commands/references/vfx/capture.md": {
@@ -270,6 +270,18 @@
     "mtime": 1796350866.190896,
     "seen": 1798426554.478413,
     "ast_hash": "2d4b9bcc9b439d8434254b6446786ae1",
+    "semantic_hash": ""
+  },
+  "plugins/pc-commands/scripts/pc-task-pool.cjs": {
+    "mtime": 1798621502.144502,
+    "seen": 1798621511.2472947,
+    "ast_hash": "70ea9d81d7e758b00cd7d617e683a4fa",
+    "semantic_hash": ""
+  },
+  "plugins/pc-commands/references/pc-task-pool.md": {
+    "mtime": 1798621416.3352306,
+    "seen": 1798621439.4332168,
+    "ast_hash": "09029cbe074f88bc4bc9d3d7b897c241",
     "semantic_hash": ""
   }
 }

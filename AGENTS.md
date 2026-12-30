@@ -33,8 +33,8 @@ Rules:
 
 ## Multi-worktree task pool
 
-- Với task lớn, tạo task pool trước khi dispatch. Mỗi item ghi `task_id`, `owner`, `worktree`, `branch`, `base_commit`, `claimed_paths`, `depends_on`, `priority`, `resource_class`, `acceptance` và `barrier`.
+- Với task lớn hoặc có từ hai lane, tạo manifest `~/.claude/pc-handoffs/<task_id>.pool.json` trước khi dispatch. Mỗi item ghi `task_id`, `owner`, `worktree`, `branch`, `base_commit`, `claimed_paths`, `depends_on`, `priority`, `resource_class`, `acceptance` và `barrier`. Chạy `node ${CLAUDE_PLUGIN_ROOT}/scripts/pc-task-pool.cjs init --manifest <pool>` để kiểm tra path lock và tạo hoặc tái sử dụng worktree, rồi chạy `launch` một lần để mở các lane ready cùng lúc.
 - Có thể chạy nhiều lane Codex và nhiều lane Claude cùng lúc. Mỗi lane dùng worktree và branch riêng, chỉ ghi các path đã claim. Main checkout, Unity MCP, artifact dùng chung và build process vẫn giữ một writer.
 - Phân bổ lane theo round-robin hoặc lane ít tải nhất, cân bằng giữa Codex và Claude. Giới hạn số lane theo CPU, RAM, Unity license, quota và build slot. Khi tài nguyên dùng chung bão hòa, xếp lane vào queue thay vì chạy thêm rồi làm chậm toàn bộ pool.
-- Khi một lane hoàn tất, owner còn lại kiểm tra diff, artifact, test, regression và tiêu chí theo ma trận cross-check hai chiều. Ghi `cross_check_by`, `review_status` và `conflict_status`. Lane chưa được bên kia kiểm tra giữ `awaiting_cross_check`.
+- Khi một lane hoàn tất, owner còn lại kiểm tra diff, artifact, test, regression và tiêu chí theo ma trận cross-check hai chiều. Ghi `cross_check_by`, `review_status` và `conflict_status`. Lane chưa được bên kia kiểm tra giữ `awaiting_cross_check`. Sau context compaction, đọc task record và pool manifest, chạy `status`, rồi phục hồi lane theo `delegate_required`, dependency và PID đã lưu. Không hỏi duyệt lại hoặc dispatch lane `running` lần hai.
 - Integrator hợp nhất theo thứ tự dependency trong integration worktree sạch, xử lý conflict thủ công rồi chạy final checks. Lane fail hoặc timeout chỉ khóa scope liên quan. Lane độc lập tiếp tục, retry dùng đúng worktree và path lock của lane đó.

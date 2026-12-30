@@ -20,8 +20,8 @@ plugins/pc-commands/
 ├── .claude-plugin/plugin.json               ← plugin manifest
 ├── skills/{qcanim,animal-art,creative-video-verify}/ ← Unity animation, game-art and reference-verified video workflows
 ├── commands/{pc.md, pcq.md, pcdesgin.md, animal-art.md, creative-video-verify.md, pcset.md, qcset.md, qcvfx.md, pcstatus.md} ← the slash commands
-├── references/{pc-execution.md, pc-recovery.md, handoff-contract.md, codex-settings.md}    ← execution, recovery and handoff rules
-└── scripts/pc-metrics.cjs                    ← report timing and first-review outcomes
+├── references/{pc-execution.md, pc-recovery.md, pc-task-pool.md, handoff-contract.md, codex-settings.md} ← execution, recovery and durable pool rules
+└── scripts/{pc-metrics.cjs,pc-task-pool.cjs}  ← timing reports and durable concurrent worktree pools
 ```
 
 ## Graphify context and quality loop
@@ -173,7 +173,28 @@ Both commands use one scope approval, then create a balanced task pool and dispa
 2. Inside the **first approved execution**, each write lane exercises its assigned acceptance case as soon as the item can run and keeps the first inspectable result. Claude can prepare independent verification and required checks while Codex writes.
 3. After the lanes finish, each side reviews the other lane's diff, behavior and evidence. A missing recording or stale test log calls for focused verification on the matching version. A confirmed product defect calls for a consolidated fix. The task is accepted only after cross-check, integration and current evidence for every required criterion.
 
-The [execution guide](plugins/pc-commands/references/pc-execution.md) and [handoff contract](plugins/pc-commands/references/handoff-contract.md) describe the normal path. Claude reads the [recovery guide](plugins/pc-commands/references/pc-recovery.md) when resuming a task, handling an execution error or dispatching a fix. One writer owns each workspace, project, artifact and build process at a time. Separate worktrees can host multiple Codex and Claude lanes in parallel. A timeout with unknown termination blocks another writer on the same scope. `/pcdesgin` keeps its compact/staged visual review and its own retry policy.
+The [execution guide](plugins/pc-commands/references/pc-execution.md), [handoff contract](plugins/pc-commands/references/handoff-contract.md) and [durable task-pool guide](plugins/pc-commands/references/pc-task-pool.md) describe the normal path. Claude reads the [recovery guide](plugins/pc-commands/references/pc-recovery.md) when resuming a task, handling an execution error or dispatching a fix. One writer owns each workspace, project, artifact and build process at a time. Separate worktrees can host multiple Codex and Claude lanes in parallel. A timeout with unknown termination blocks another writer on the same scope. `/pcdesgin` keeps its compact/staged visual review and its own retry policy.
+
+### Durable mixed-agent pool
+
+For a task with two or more independent items, `/pc` and `/pcq` create a pool manifest at
+`~/.claude/pc-handoffs/<task_id>.pool.json`. The bundled `pc-task-pool.cjs` tool validates claimed-path
+locks, creates or reuses one worktree and branch per lane, and launches ready Codex and Claude lanes in
+one call. Each lane keeps its own log and state. Claude can continue read-only review, fixture work or
+an owned write lane while Codex works elsewhere.
+
+```powershell
+$tool = Join-Path $env:CLAUDE_PLUGIN_ROOT "scripts/pc-task-pool.cjs"
+node $tool init --manifest "$HOME/.claude/pc-handoffs/<task_id>.pool.json"
+node $tool launch --manifest "$HOME/.claude/pc-handoffs/<task_id>.pool.json"
+node $tool status --manifest "$HOME/.claude/pc-handoffs/<task_id>.pool.json" --json
+node $tool update --manifest "$HOME/.claude/pc-handoffs/<task_id>.pool.json" --lane <lane_id> --status done --delegate-required false --review-status accepted --cross-check-by <owner>
+```
+
+After a context compaction, Claude reads the task record and the same manifest before doing any other
+work. It resumes lanes marked ready and keeps an unknown running lane locked until its executor is
+verified stopped. Approval is not requested again for the already approved scope. Integration happens
+in the manifest's clean integration worktree after opposite-owner cross-checks and final checks.
 
 ### Compare two versions of the workflow
 
@@ -188,7 +209,7 @@ The [read-only report](plugins/pc-commands/scripts/pc-metrics.cjs) summarizes ea
 New `/pc` and `/pcq` task records carry `pc_metrics` with `approved_at`, `first_evidence_at`, `first_review_status` and `accepted_at`. A missing timestamp is `null`. Time to first evidence comes from the check or artifact itself, and may precede the executor's final response. These are elapsed workflow times. The CLI's prompt-size estimate is a separate measurement.
 
 ## Updating later
-Current version: **0.4.23**.
+Current version: **0.4.25**.
 
 Edit a command → bump `version` in **all three fields** → `git push`. On other machines run `/plugin marketplace update pc-tools` (then `/reload-plugins`) to pull the new version.
 
@@ -200,6 +221,10 @@ The three `version` fields to keep in sync:
 ## task-grid
 
 Source: [yalza/TaskGrid](https://github.com/yalza/TaskGrid). **Windows only** (needs Windows Terminal, `wt.exe`).
+
+`task-grid` is an optional terminal layout. The `/pc` and `/pcq` default path uses the bundled durable
+pool helper so it can resume after compact even when no grid window is open. Use `/grid` when you want
+visible panes. Keep the same pool manifest, lane ownership and worktree paths in both modes.
 
 Run several tasks in parallel without them overwriting each other's files. Each task gets its own git worktree and branch, and all of them open in **one** Windows Terminal window, split as a grid. A task pool can assign lanes to Claude or Codex, while each pane keeps one owner and one claimed scope.
 

@@ -9,6 +9,9 @@ Claude được khởi động lại đều phải được coi như một lần
 khảo sát thêm, hoặc thực hiện bất kỳ thay đổi nào, Claude phải đọc các bản ghi trong
 `~/.claude/pc-handoffs/` và chọn bản ghi đang hoạt động của workspace hiện tại. Không dùng nội dung
 trong trí nhớ phiên cũ để quyết định task còn phải giao cho Codex hay không.
+Nếu task có nhiều lane, đọc thêm manifest `<task_id>.pool.json` và chạy `pc-task-pool.cjs status --manifest`
+trước khi giao việc. Manifest là nguồn sự thật về worktree, path lock, dependency, PID và trạng thái
+từng lane. Không suy ra lane đã xong từ việc một cửa sổ terminal đã đóng.
 Nếu không có bản ghi khớp task mới, tạo record và capsule trước khi lập plan; quy tắc bootstrap vẫn
 áp dụng từ checkpoint đầu tiên.
 
@@ -47,6 +50,11 @@ Sau khi bootstrap, Claude thực hiện đúng `next_action` và ghi một check
 executor. Mọi prompt handoff phải được dựng lại từ capsule và hợp đồng bàn giao, không dựa vào
 lịch sử hội thoại. Nếu có nhiều bản ghi hoạt động, chỉ tiếp tục bản ghi khớp workspace và task mà
 user đang yêu cầu, còn các bản ghi khác giữ nguyên trạng thái.
+
+Với pool nhiều lane, `launch` chỉ mở lane có dependency đã đạt và `delegate_required: true`. Các lane
+độc lập được mở trong cùng một lệnh. Không chạy lại lane có `running`, `done`, `blocked` hoặc `failed`.
+Lane `running` chỉ được chuyển về `ready_to_dispatch` sau khi đã xác minh executor cũ dừng và ghi event
+khôi phục vào manifest.
 
 Chuyển trạng thái theo thứ tự bền vững. Ghi `ready_to_dispatch` trước khi tạo handoff, ghi
 `codex_running` cùng `attempt_id` ngay trước khi gọi executor, rồi chỉ ghi `awaiting_cross_check`
