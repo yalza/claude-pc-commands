@@ -1,6 +1,6 @@
 {
   "name": "pc-commands",
-  "version": "0.4.23",
+  "version": "0.4.24",
   "description": "Claude and Codex run balanced multi-worktree task pools with independent lanes and cross-check tasks with /pc, /pcq and /pcdesgin. Use /animal-art for controlled Animal Makeover ASMR MiniGames art creation and reskin, /qcanim for Unity animation and recording, /creative-video-verify ($creative-video-verify) for reference-verified creative video, /qcvfx for real-time VFX and textures, and /pcset (/qcset) for executor settings. Includes /pcstatus.",
   "author": {
     "name": "yalza"

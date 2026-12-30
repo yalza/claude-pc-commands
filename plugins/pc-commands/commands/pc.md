@@ -5,7 +5,23 @@ argument-hint: "[--model <id|default>] [--effort <value|default>] <mô tả task
 
 $ARGUMENTS
 
-Đọc một lần [cấu hình Codex](../references/codex-settings.md), [hợp đồng bàn giao](../references/handoff-contract.md) và [quy trình thực thi](../references/pc-execution.md), tính từ `${CLAUDE_PLUGIN_ROOT}/commands/`. Parse option đầu lệnh trước. Nếu phần task còn trống, hỏi người dùng muốn làm gì. Khi tiếp tục task cũ, khôi phục đúng bước đang dở.
+## Bootstrap bắt buộc khi bắt đầu hoặc sau khi context bị compact
+
+Hãy coi phiên hiện tại là stateless. Trước khi khảo sát, trả lời tiếp hoặc gọi Agent, đọc bản ghi
+khớp workspace trong `~/.claude/pc-handoffs/` và `continuation_capsule` của task. Nếu chưa có bản ghi
+khớp, đây là task mới và phải tạo record cùng capsule trước khi lập plan. Capsule phải có
+`state_version`, `workflow_state`, `next_action`, `delegate_required`, `item_id`, `claimed_paths`,
+`last_attempt_id`, `remaining` và `updated_at`. Ghi checkpoint trước và sau mỗi handoff/review.
+Sau khi đọc capsule, đọc các tài liệu bắt buộc được nêu dưới đây trước khi dựng REQUEST hoặc gọi
+Agent.
+Nếu là `codex_running`, trước hết xác minh executor của đúng `last_attempt_id` đã dừng. Khi chưa có
+bằng chứng, không dispatch trùng và ghi `blocked` cho cùng scope. Khi đã dừng, cập nhật capsule rồi
+mới đánh giá bước kế tiếp. Chỉ khi `workflow_state: ready_to_dispatch` và `delegate_required: true`,
+đồng thời scope đã được user duyệt, mới dựng lại REQUEST tự đủ và giao `codex:codex-rescue`. Không
+hỏi duyệt lại, coi đây là task mới, hoặc tự làm thay phần Codex đã nhận. Nếu chưa qua cổng duyệt,
+giữ trạng thái `awaiting_user_approval` và chỉ trình đúng cổng đó.
+
+Đọc một lần [cấu hình Codex](../references/codex-settings.md), [hợp đồng bàn giao](../references/handoff-contract.md), [quy trình thực thi](../references/pc-execution.md) và [quy trình phục hồi](../references/pc-recovery.md), tính từ `${CLAUDE_PLUGIN_ROOT}/commands/`. Parse option đầu lệnh trước. Nếu phần task còn trống, hỏi người dùng muốn làm gì. Khi tiếp tục task cũ, khôi phục đúng bước đang dở.
 
 1. Claude khảo sát đủ để lập plan. Chốt phạm vi, tiêu chí nghiệm thu, điểm bắt đầu trong repo và ca cần thử đầu tiên (`first_check`).
 2. Gọi Agent `codex:codex-rescue` **ở foreground**, truyền snapshot model/effort và toàn văn plan để **READ-ONLY review**. Yêu cầu chỉ ra rủi ro, giả định sai và ca thử có thể phát hiện chúng. Lượt này chỉ đọc, bỏ cờ `--write`. Chờ kết quả trực tiếp. Claude đối chiếu góp ý với repo rồi chỉnh plan, nêu ngắn lý do tiếp thu hoặc bác bỏ.

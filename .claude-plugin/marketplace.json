@@ -5,13 +5,13 @@
   },
   "metadata": {
     "description": "Claude and Codex workflows for implementation, UI, controlled game art creation and reskin (/animal-art), Unity animation and recording (/qcanim), reference-verified creative video (/creative-video-verify), and real-time VFX (/qcvfx).",
-    "version": "0.4.23"
+    "version": "0.4.24"
   },
   "plugins": [
     {
       "name": "pc-commands",
       "description": "/pc (plan -> Codex review -> balanced multi-worktree lanes -> cross-check -> verify), /pcq (quick: plan -> approve -> parallel Codex and Claude lanes -> cross-check), /pcdesgin (Codex UI -> Claude parallel review prep -> visual review -> fix until matching demo), /pcset or /qcset (set Codex model + effort), /animal-art (controlled Animal Makeover ASMR MiniGames art reskin), /qcanim (Unity 2D/3D animation and recording), /creative-video-verify ($creative-video-verify for creative video matched to reference and brief), /qcvfx (real-time Unity VFX), /pcstatus (deprecated; use handoff result).",
-      "version": "0.4.23",
+      "version": "0.4.24",
       "author": {
         "name": "yalza"
       },

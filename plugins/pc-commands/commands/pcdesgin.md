@@ -8,6 +8,22 @@ Thực hiện yêu cầu UI sau bằng quy trình **Claude chốt demo → Codex
 Yêu cầu bổ sung của user:
 $ARGUMENTS
 
+## Bootstrap bắt buộc khi bắt đầu hoặc sau khi context bị compact
+
+Hãy coi phiên hiện tại là stateless. Trước khi lấy demo, review hoặc gọi Agent, đọc bản ghi khớp
+workspace trong `~/.claude/pc-handoffs/` và `continuation_capsule` của task. Nếu chưa có bản ghi
+khớp, đây là task mới và phải tạo record cùng capsule trước khi lấy demo. Capsule phải có
+`state_version`, `workflow_state`, `next_action`, `delegate_required`, `round`, `phase`, `last_attempt_id`,
+`remaining` và `updated_at`. Ghi checkpoint trước và sau mỗi handoff/review. Sau khi đọc capsule,
+đọc các tài liệu cấu hình và hợp đồng được nêu dưới đây trước khi dựng REQUEST hoặc gọi Agent. Chỉ khi
+`workflow_state: ready_to_dispatch`
+và `delegate_required: true`, đồng thời scope đã được duyệt, tiếp tục giao `codex:codex-rescue` ngay
+từ capsule, không hỏi lại user và không tự làm thay phần Codex đã nhận. Nếu `codex_running`, trước
+hết xác minh executor của đúng `last_attempt_id` đã dừng. Khi chưa có bằng chứng, không dispatch
+trùng và ghi `blocked` cho cùng UI scope. Khi đã dừng, cập nhật capsule rồi mới đánh giá bước kế tiếp.
+Lệnh `/pcdesgin` đã cho phép vòng triển khai trong phạm vi ban đầu, nên không tạo cổng duyệt mới khi
+chỉ đang khôi phục context.
+
 Trước khi lấy demo, parse cấu hình theo `../references/codex-settings.md`; dùng phần tham số còn lại làm yêu cầu UI.
 
 ## Vai trò bắt buộc: dựng UI khớp ảnh mẫu
@@ -36,7 +52,7 @@ Trước khi lấy demo, parse cấu hình theo `../references/codex-settings.md
 
 ## Hợp đồng hiểu yêu cầu và nghiệm thu
 
-Trước handoff đầu tiên, Claude đọc `../references/handoff-contract.md` tương đối với file command này trong plugin **pc-commands** đang cài, một lần mỗi task. Áp dụng ID task/plan/attempt, tiêu chí có ID, phân biệt giả định và yêu cầu, cách phản biện có bằng chứng và trạng thái executor/reviewer riêng. Đưa nội dung cần thiết vào prompt; không giả định Codex đọc được tài liệu hay lịch sử Claude. Task nhỏ dùng mẫu rút gọn, không thêm vòng xác nhận hiểu. Nếu thiếu tài liệu, báo lỗi đóng gói và giữ tối thiểu các quy tắc này: gắn kết quả đúng task/plan/attempt, đối chiếu từng tiêu chí, chưa verify thì chưa accepted; không tự coi hợp đồng đã được đọc.
+Trước handoff đầu tiên, Claude đọc `../references/handoff-contract.md` và `../references/pc-recovery.md` tương đối với file command này trong plugin **pc-commands** đang cài, một lần mỗi task. Áp dụng ID task/plan/attempt, tiêu chí có ID, phân biệt giả định và yêu cầu, cách phản biện có bằng chứng và trạng thái executor/reviewer riêng. Đưa nội dung cần thiết vào prompt; không giả định Codex đọc được tài liệu hay lịch sử Claude. Task nhỏ dùng mẫu rút gọn, không thêm vòng xác nhận hiểu. Nếu thiếu tài liệu, báo lỗi đóng gói và giữ tối thiểu các quy tắc này: gắn kết quả đúng task/plan/attempt, đối chiếu từng tiêu chí, chưa verify thì chưa accepted; không tự coi hợp đồng đã được đọc.
 
 Mỗi handoff write phải kèm khối **Chỉ dẫn thực thi phải chuyển đến Codex** trong hợp đồng; không gửi khối write cho lượt review read-only.
 

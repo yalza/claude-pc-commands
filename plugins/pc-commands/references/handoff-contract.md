@@ -33,6 +33,24 @@ Codex trả mỗi tiêu chí: `criterion_id | pass/fail/not_run | bằng chứng
 
 Claude lưu riêng `executor_status` và `review_status` (`pending`, `accepted`, `changes_requested`, `blocked`). Với task song song, ghi thêm `parallel_status` (`parallel_ready`, `running`, `awaiting_cross_check`, `merged`), `cross_check_by` và `conflict_status`. `done_verified` của Codex chỉ là tự kiểm; `ready_for_review` của UI cũng chưa phải được chấp nhận. Chỉ `accepted` sau khi Claude kiểm chứng tất cả tiêu chí bắt buộc trên bản hiện hành. Đã sửa tiếp phần liên quan thì bằng chứng cũ phải được đánh giá lại. Kiểm tra bắt buộc chưa chạy được thì báo chưa xác minh, không kết luận hoàn tất.
 
+### Bản ghi tiếp tục qua context compaction
+
+Bản ghi ngoài hội thoại là nguồn sự thật cho việc tiếp tục task. Mỗi task phải có một
+`continuation_capsule` ngắn được cập nhật trước và sau mỗi handoff hoặc review. Capsule phải có
+`state_version`, `workflow_state`, `next_action`, `delegate_required`, `owner`, `item_id`, `claimed_paths`,
+`last_attempt_id`, `last_result`, `remaining`, `blocked_reason` và `updated_at` cùng các trường
+REQUEST cần để dựng lại prompt. `workflow_state` tối thiểu gồm `planning`,
+`awaiting_user_approval`, `ready_to_dispatch`, `codex_running`, `awaiting_cross_check`,
+`changes_requested`, `blocked`, `accepted` và `stopped`.
+
+Khi một phiên mới hoặc phiên vừa compact bắt đầu, Claude phải đọc capsule trước khi làm bất kỳ
+việc gì khác. Chỉ khi `workflow_state` là `ready_to_dispatch`, `delegate_required` là `true` và
+phạm vi đã được duyệt thì Claude mới dựng lại REQUEST tự đủ và giao `codex:codex-rescue`. Không
+được coi task là mới, hỏi lại user, hay tự làm thay phần đã giao chỉ vì lịch sử hội thoại không còn.
+`delegate_required` chỉ được hạ sau khi RESULT của đúng `attempt_id` đã được ghi. Khi trạng thái là
+`codex_running` hoặc `blocked`, không dispatch dù cờ này còn `true`. Phải xác minh executor cũ đã
+dừng, ghi điều kiện đã giải quyết và chuyển lại `ready_to_dispatch` trước khi tạo mutation mới.
+
 Feedback sửa lỗi phải có `criterion_id`, bước tái hiện, expected, actual, bằng chứng và phạm vi bị ảnh hưởng. Codex kiểm chứng lỗi rồi sửa nguyên nhân; không chỉ sửa cho khớp lời nhận xét. Nếu phản biện feedback thì đưa bằng chứng cùng điều kiện tái hiện. Giữ nguyên ID khi lỗi tái xuất hiện.
 
 ## Duyệt và review có trọng tâm
